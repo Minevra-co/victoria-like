@@ -204,21 +204,26 @@ Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and report security issues 
 
 ## Load and Soak Testing
 
-The NBomber harness lives at `server/tests/VictoriaLike.NBomberLoadTest`. Standard soak:
+The NBomber harness lives at `server/tests/VictoriaLike.NBomberLoadTest`. To run a standard soak:
 
-```bash
-# In one terminal: make run-albion (or run-tiny)
-dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- \
-    --profile=soak --duration=1800 --warmup=30
-```
+1. In one terminal, bring up dependencies and the server:
+   ```bash
+   make up
+   make run-albion   # or make run-tiny
+   ```
+2. In a second terminal, run the soak profile against it:
+   ```bash
+   dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- \
+       --profile=soak --duration=1800 --warmup=30
+   ```
+   For a two-player peaceful soak instead:
+   ```bash
+   dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- --profile=two-player-soak
+   ```
+3. Let it run to completion — the harness prints `Reports saved in folder: "..."` and exits `0` on success.
+4. Review the NBomber report in that `reports/` folder alongside the server terminal's logs for errors or tick drift.
 
-Two-player peaceful soak:
-
-```bash
-dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- --profile=two-player-soak
-```
-
-Knobs (`--duration`, `--warmup`, `--total-users`, `--auth-users`, `--command-interval`, `--command-mix={peaceful|full}`) and the sampled wrapper are documented in [infra/README.md](infra/README.md).
+Knobs (`--duration`, `--warmup`, `--total-users`, `--auth-users`, `--command-interval`, `--command-mix={peaceful|full}`) are documented in [infra/README.md](infra/README.md). That file also documents the sampled wrapper (`infra/run-nbomber-soak-with-sampling.sh`), which automates steps 1–4 above in a single command and additionally samples server RSS and Postgres write throughput into a generated `soak_test_report.md`.
 
 Current proven envelope: 40 fake clients × 1 hour on the tiny economy with 0 errors / 0 tick drift. Everything beyond that is unclaimed — see [docs/status/known_scale_limits.md](docs/status/known_scale_limits.md).
 

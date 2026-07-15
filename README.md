@@ -204,21 +204,38 @@ Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and report security issues 
 
 ## Load and Soak Testing
 
-The NBomber harness lives at `server/tests/VictoriaLike.NBomberLoadTest`. Standard soak:
+The NBomber harness lives at `server/tests/VictoriaLike.NBomberLoadTest`. To run a standard soak:
 
-```bash
-# In one terminal: make run-albion (or run-tiny)
-dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- \
-    --profile=soak --duration=1800 --warmup=30
-```
+1. In one terminal, bring up dependencies and the server:
+   ```bash
+   make up
+   make run-medium   # matches the harness's built-in albion-player/bretoria-player credentials
+   ```
+   `run-albion` and `run-tiny` also work, but their scenarios don't contain both default
+   accounts — pass `--auth-users=1` (albion) or a `--credentials-file` matching that
+   scenario's players, or you'll see spurious `401`s from the missing account.
+2. In a second terminal, run the soak profile against it:
+   ```bash
+   dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- \
+       --profile=soak --duration=1800 --warmup=30
+   ```
+   For a two-player peaceful soak instead:
+   ```bash
+   dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- --profile=two-player-soak
+   ```
+3. Let it run to completion — the harness prints `Reports saved in folder: "..."` and exits `0` on success.
+4. Review the NBomber report in that `reports/` folder alongside the server terminal's logs for errors or tick drift.
 
-Two-player peaceful soak:
+<details>
+<summary>Recording: a shortened soak run (60s duration, standard profile) against <code>make run-medium</code> — click to expand (~500 KB)</summary>
 
-```bash
-dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- --profile=two-player-soak
-```
+![Terminal recording: running the NBomber soak profile against the medium scenario, showing login, subscription, and command scenarios all completing successfully](docs/assets/demo_soak_test.gif)
 
-Knobs (`--duration`, `--warmup`, `--total-users`, `--auth-users`, `--command-interval`, `--command-mix={peaceful|full}`) and the sampled wrapper are documented in [infra/README.md](infra/README.md).
+</details>
+
+<sub>`dotnet run --project server/tests/VictoriaLike.NBomberLoadTest -- --profile=soak --duration=60 --warmup=10` against `make run-medium` — subscribers connect, authenticated clients log in and submit commands, and the run ends with NBomber's scenario/status-code tables and a `Reports saved in folder` line. The two `401`s in the table are the harness's intentional stale-token check, not failures. Raw cast: [demo_soak_test.cast](docs/assets/demo_soak_test.cast).</sub>
+
+Knobs (`--duration`, `--warmup`, `--total-users`, `--auth-users`, `--command-interval`, `--command-mix={peaceful|full}`) are documented in [infra/README.md](infra/README.md). That file also documents the sampled wrapper (`infra/run-nbomber-soak-with-sampling.sh`), which automates steps 1–4 above in a single command and additionally samples server RSS and Postgres write throughput into a generated `soak_test_report.md`.
 
 Current proven envelope: 40 fake clients × 1 hour on the tiny economy with 0 errors / 0 tick drift. Everything beyond that is unclaimed — see [docs/status/known_scale_limits.md](docs/status/known_scale_limits.md).
 

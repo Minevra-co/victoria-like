@@ -155,12 +155,8 @@ namespace VictoriaLike.Client.UI
                         foreach (var pop in inspector.pop_groups)
                 {
                         sb.AppendLine(
-                        $"{pop.pop_type} ({pop.strata})\n" +
-                        $" Size: {pop.size:N0}\n" +
-                        $" Life Needs: {pop.life_needs_fulfillment:P0}\n" +
-                        $" Everyday Needs: {pop.everyday_needs_fulfillment:P0}\n" +
-                        $" Luxury Needs: {pop.luxury_needs_fulfillment:P0}\n"
-                           );
+    $"  {pop.pop_type} ({pop.strata}): {pop.size:N0}  emp {pop.employed_count:N0}/unem {pop.unemployed_count:N0}  mil {pop.militancy:F1}  lit {pop.literacy:P0}" +
+    $"  life {pop.life_needs_fulfillment:P0}  ev {pop.everyday_needs_fulfillment:P0}  lux {pop.luxury_needs_fulfillment:P0}");
                 }
                         popGroupsInfo.text = sb.ToString();
                     }
@@ -215,6 +211,8 @@ namespace VictoriaLike.Client.UI
                 foreach (var item in matching)
             {
     sb.AppendLine($"  {item.building_type}: {item.ticks_remaining} ticks");
+            }
+            constructionInfo.text = sb.ToString();
             }
             catch (Exception ex)
             {

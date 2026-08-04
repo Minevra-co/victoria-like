@@ -7,9 +7,9 @@ using VictoriaLike.Core.Application.Commands;
 using VictoriaLike.Core.Core.Buildings;
 using VictoriaLike.Core.Core.Economy;
 using VictoriaLike.Core.Domain;
+using VictoriaLike.Server.Api.Dtos;
 using VictoriaLike.Server.Data;
 using VictoriaLike.Server.Services;
-using VictoriaLike.Server.Api.Dtos;
 
 namespace VictoriaLike.Server.Api;
 

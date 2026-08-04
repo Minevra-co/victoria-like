@@ -1,6 +1,6 @@
-using Xunit;
-using VictoriaLike.Core.Scenarios;
 using System.Diagnostics;
+using VictoriaLike.Core.Scenarios;
+using Xunit;
 
 namespace VictoriaLike.Core.Tests;
 

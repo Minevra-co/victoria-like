@@ -106,7 +106,7 @@ public sealed class MonthlyPopUpdateStageTests
         new MonthlyPopUpdateStage().Execute(CreateContext(world));
 
         Assert.Equal(999, pop.Size);
-        var craftsmen = Assert.Single(world.Pops.Values.Where(p => p.PopClass == "craftsmen"));
+        var craftsmen = Assert.Single(world.Pops.Values, p => p.PopClass == "craftsmen");
         Assert.Equal(1, craftsmen.Size);
         Assert.Equal(totalBefore, world.Pops.Values.Sum(p => p.Size));
         Assert.Contains("promotion:pop-1:craftsmen:1", world.EventLog);
@@ -137,7 +137,7 @@ public sealed class MonthlyPopUpdateStageTests
         new MonthlyPopUpdateStage().Execute(CreateContext(world));
 
         Assert.Equal(999, pop.Size);
-        var laborers = Assert.Single(world.Pops.Values.Where(p => p.PopClass == "laborers"));
+        var laborers = Assert.Single(world.Pops.Values, p => p.PopClass == "laborers");
         Assert.Equal(1, laborers.Size);
         Assert.Equal(totalBefore, world.Pops.Values.Sum(p => p.Size));
         Assert.Contains("demotion:pop-1:laborers:1", world.EventLog);

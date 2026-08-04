@@ -3,8 +3,8 @@ using System.Net.Http;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
-using NBomber.CSharp;
 using NBomber.Contracts;
+using NBomber.CSharp;
 using VictoriaLike.NBomberLoadTest.Metrics;
 
 namespace VictoriaLike.NBomberLoadTest;

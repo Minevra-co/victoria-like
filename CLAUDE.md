@@ -69,10 +69,13 @@ Each tick (1 in-game day, default 1000ms wall-clock):
 
 ### Client (`client-unity/`)
 
-Unity 2023 LTS project. Scripts in `My project/Assets/Scripts/`:
+Unity 6 project, pinned to `6000.4.4f1` in `client-unity/v2/ProjectSettings/ProjectVersion.txt`. Scripts in `client-unity/v2/Assets/Scripts/`:
 - `Api/WorldApiClient.cs` — HTTP REST client
+- `Api/WorldWebSocketClient.cs` — WebSocket client
 - `UI/WorldUIManager.cs` — UI presentation layer
 - `Bootstrap.cs` — entry point
+
+Nothing in CI compiles this project. `tools/ClientSyntaxCheck` parses the scripts on every PR, which catches syntax errors but not type errors — see issue #24 for the full Unity compile.
 
 The client uses HTTP polling; WebSocket live updates are wired server-side and being integrated on the client.
 

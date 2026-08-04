@@ -153,9 +153,11 @@ namespace VictoriaLike.Client.UI
                     {
                         var sb = new System.Text.StringBuilder("POPs:\n");
                         foreach (var pop in inspector.pop_groups)
-                        {
-                            sb.AppendLine($"  {pop.pop_type} ({pop.strata}): {pop.size:N0}  emp {pop.employed_count:N0}/unem {pop.unemployed_count:N0}  mil {pop.militancy:F1}  lit {pop.literacy:P0}");
-                        }
+                {
+                        sb.AppendLine(
+    $"  {pop.pop_type} ({pop.strata}): {pop.size:N0}  emp {pop.employed_count:N0}/unem {pop.unemployed_count:N0}  mil {pop.militancy:F1}  lit {pop.literacy:P0}" +
+    $"  life {pop.life_needs_fulfillment:P0}  ev {pop.everyday_needs_fulfillment:P0}  lux {pop.luxury_needs_fulfillment:P0}");
+                }
                         popGroupsInfo.text = sb.ToString();
                     }
                     else
@@ -207,10 +209,10 @@ namespace VictoriaLike.Client.UI
                     sb.AppendLine($"  {_buildStatusMessage}");
 
                 foreach (var item in matching)
-                {
-                    sb.AppendLine($"  {item.building_type}: {item.ticks_remaining} ticks");
-                }
-                constructionInfo.text = sb.ToString();
+            {
+    sb.AppendLine($"  {item.building_type}: {item.ticks_remaining} ticks");
+            }
+            constructionInfo.text = sb.ToString();
             }
             catch (Exception ex)
             {

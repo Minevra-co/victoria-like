@@ -1,10 +1,10 @@
-using Xunit;
 using System.Diagnostics;
 using System.Text.Json;
 using VictoriaLike.Core.Data.Loaders;
 using VictoriaLike.Core.Data.Validation;
 using VictoriaLike.Core.Simulation;
 using VictoriaLike.Core.Simulation.Systems;
+using Xunit;
 
 namespace VictoriaLike.Core.Tests;
 
@@ -22,7 +22,7 @@ public sealed class SimulationSmokeTests
 
         new WorldValidator().Validate(world);
 
-        Assert.Single(world.Countries.Values.Where(country => country.IsPlayable));
+        Assert.Single(world.Countries.Values, country => country.IsPlayable);
         Assert.NotEmpty(world.Provinces);
         Assert.NotEmpty(world.Pops);
     }

@@ -1,0 +1,83 @@
+# EditorConfig for Victoria-Like
+# Encodes the conventions already written down in CONTRIBUTING.md so editors and
+# CI agree on them without anyone having to remember. See:
+# https://learn.microsoft.com/dotnet/fundamentals/code-analysis/code-style-rule-options
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,md}]
+indent_size = 2
+
+[*.md]
+# Two trailing spaces are a hard line break in Markdown.
+trim_trailing_whitespace = false
+
+[*.{csproj,props,targets,slnx}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.cs]
+indent_size = 4
+
+# --- Layout -----------------------------------------------------------------
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_preserve_single_line_blocks = true
+
+# --- Usings -----------------------------------------------------------------
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:silent
+
+# --- Language preferences ---------------------------------------------------
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+dotnet_style_null_propagation = true:suggestion
+dotnet_style_coalesce_expression = true:suggestion
+csharp_style_var_when_type_is_apparent = true:silent
+csharp_prefer_braces = when_multiline:suggestion
+
+# --- Naming: PascalCase for public members, camelCase for locals ------------
+# CONTRIBUTING.md: "PascalCase for public types and members, camelCase for
+# locals and parameters, and Async suffixes for async methods."
+dotnet_naming_rule.public_members_pascal_case.severity = suggestion
+dotnet_naming_rule.public_members_pascal_case.symbols = public_symbols
+dotnet_naming_rule.public_members_pascal_case.style = pascal_case
+
+dotnet_naming_symbols.public_symbols.applicable_kinds = class,struct,interface,enum,property,method,event,delegate
+dotnet_naming_symbols.public_symbols.applicable_accessibilities = public,internal,protected
+
+dotnet_naming_rule.parameters_camel_case.severity = suggestion
+dotnet_naming_rule.parameters_camel_case.symbols = parameter_symbols
+dotnet_naming_rule.parameters_camel_case.style = camel_case
+
+dotnet_naming_symbols.parameter_symbols.applicable_kinds = parameter
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+# --- Unity-generated code ---------------------------------------------------
+# Unity regenerates these on every project open; they are not hand-maintained.
+[client-unity/**/{Assembly-CSharp,Assembly-CSharp-Editor}.csproj]
+generated_code = true
+
+[client-unity/**/*.meta]
+insert_final_newline = false
+trim_trailing_whitespace = false

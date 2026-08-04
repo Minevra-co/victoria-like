@@ -152,7 +152,7 @@ public sealed class FakeClient
                 await Task.Delay(2000, ct).ContinueWith(_ => { }, CancellationToken.None);
             }
 
-            disconnect:;
+        disconnect:;
         }
     }
 

@@ -1,5 +1,5 @@
-using NBomber.CSharp;
 using NBomber.Contracts;
+using NBomber.CSharp;
 using VictoriaLike.NBomberLoadTest.Metrics;
 
 namespace VictoriaLike.NBomberLoadTest;

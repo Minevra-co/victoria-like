@@ -1,5 +1,14 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
+# Build, test, and lint.
+#
+# Two things to know before editing this file:
+#
+# 1. The "main: merge via PR" ruleset requires a status check with the context
+#    `build-test`. That is the job id below. Rename the job and every pull
+#    request will sit at "Expected - Waiting for status to be reported" forever.
+#
+# 2. Do not add `paths:` filters to any job that is a required status check. A
+#    job skipped by a path filter never reports a status, which produces exactly
+#    the same permanent hang. These jobs are cheap; run them on everything.
 
 name: .NET
 
@@ -9,8 +18,17 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Required by the "main: merge via PR" ruleset. Do not rename.
   build-test:
+    name: build-test
     runs-on: ubuntu-latest
 
     steps:
@@ -25,3 +43,36 @@ jobs:
       run: dotnet build server/VictoriaLike.Server.sln --no-restore
     - name: Test
       run: dotnet test server/VictoriaLike.Server.sln --no-build --verbosity normal
+
+  # Enforces .editorconfig. If a third-party analyzer package ever makes this
+  # noisy, narrow it to `dotnet format whitespace` and `dotnet format style`,
+  # which are driven only by .editorconfig and do not depend on package versions.
+  format:
+    name: format
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+    - name: Restore dependencies
+      run: dotnet restore server/VictoriaLike.Server.sln
+    - name: Check formatting
+      run: dotnet format server/VictoriaLike.Server.sln --verify-no-changes
+
+  # Parses the Unity client, which nothing else in CI compiles. Catches syntax
+  # errors in client-only changes; see tools/ClientSyntaxCheck for the limits.
+  client-syntax:
+    name: client-syntax
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+    - name: Parse Unity client scripts
+      run: dotnet run --project tools/ClientSyntaxCheck -- client-unity/v2/Assets/Scripts

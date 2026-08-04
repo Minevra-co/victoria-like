@@ -398,9 +398,9 @@ public sealed class AdminInspectorService : IAdminInspectorService
             new WorldState
             {
                 TickNumber = metrics.TickCount,
-                    WorldTimestamp = metrics.WorldTimestamp,
-                    LastSavedAt = System.DateTime.UtcNow
-                },
+                WorldTimestamp = metrics.WorldTimestamp,
+                LastSavedAt = System.DateTime.UtcNow
+            },
                 worldSnapshot,
                 savepointName,
                 cancellationToken);

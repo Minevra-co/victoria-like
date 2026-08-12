@@ -356,6 +356,7 @@ public class ScenarioLoader : IScenarioLoader
             .SelectMany(market => market.Goods.Keys)
             .Where(good => !string.IsNullOrWhiteSpace(good))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            
 
         // Validate provinces
         var provinceNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -443,7 +444,7 @@ public class ScenarioLoader : IScenarioLoader
                 errors.Add($"Factory '{factory.Type}' employment cannot be negative");
             if (string.IsNullOrWhiteSpace(factory.OutputGood))
                 errors.Add($"Factory '{factory.Type}' outputGood cannot be empty");
-            else if (knownGoods.Count > 0 && !knownGoods.Contains(factory.OutputGood))
+            else if (!knownGoods.Contains(factory.OutputGood))
                 errors.Add($"Factory '{factory.Type}' outputs unknown good '{factory.OutputGood}'");
             if (factory.OutputPerTick < 0m)
                 errors.Add($"Factory '{factory.Type}' outputPerTick cannot be negative");
@@ -453,7 +454,7 @@ public class ScenarioLoader : IScenarioLoader
             {
                 if (string.IsNullOrWhiteSpace(good))
                     errors.Add($"Factory '{factory.Type}' has an empty input good id");
-                else if (knownGoods.Count > 0 && !knownGoods.Contains(good))
+                else if (!knownGoods.Contains(good))
                     errors.Add($"Factory '{factory.Type}' consumes unknown good '{good}'");
             }
         }

@@ -90,6 +90,42 @@ _Date: 2026-04-25 | End of Month 2 (Day 40)_
 
 ---
 
+### E8 — The server ignores POP need profiles
+
+**Symptom:** `CommandWorldStateMapper` gives every POP the same hard-coded life needs (grain 0.5, fish 0.2 per 1,000) and empty everyday and luxury needs. `PopNeedProfileCatalog` and scenario need overrides only apply in Core tests.
+
+**Impact:** On the server nobody buys clothes, furniture, liquor, tools or luxury goods, so consumer factories have no market. Any scenario without a fishery caps life needs at 71%.
+
+**Fix needed:** Build each POP's needs from `PopNeedProfileCatalog.ForPopClass` in the mapper. Expect demand to jump and re-measure each scenario after.
+
+**Priority:** High — the server and the tests simulate different economies.
+
+---
+
+### E9 — The flat tax rate does nothing when per-strata rates are set
+
+**Symptom:** `PopNeedsStage` taxes each POP at its strata rate and only falls back to `TaxRate` when the strata rate is negative. Every shipped scenario sets all three strata rates.
+
+**Impact:** The Unity flat-tax buttons and `ChangeTaxRate` are accepted and applied but change no income.
+
+**Fix needed:** A design call: hide the flat rate when strata rates exist, or have `ChangeTaxRate` set all three.
+
+**Priority:** Medium — a player control that silently does nothing.
+
+---
+
+### E10 — tiny-2country starves
+
+**Symptom:** Its POP groups are about a tenth the size `ProvinceProductionStage` calibrates for (4,000 RGO workers), so a 1,450-farmer farm runs at 36% output, cannot feed its own province, and never builds the 8-unit reserve it needs before exporting. It also has no fishery (see E8).
+
+**Impact:** After one game year: life needs 0.19-0.39, militancy about 4.6. Play `make run-albion` or `make run-medium` instead.
+
+**Fix needed:** Scale its RGO outputs the way `medium-8country` was scaled on 2026-11-28, or make the 8-unit reserve proportional.
+
+**Priority:** Low — a test scenario.
+
+---
+
 ## Won't Fix (Month 3)
 
 - **Multiple national markets** — one market per world is an explicit design decision until scale demands otherwise.

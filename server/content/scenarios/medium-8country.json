@@ -13,7 +13,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.5,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Bretoria",
@@ -24,7 +25,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.5,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Caledon",
@@ -35,7 +37,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.38,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Dalmira",
@@ -46,7 +49,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.38,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Esterland",
@@ -57,7 +61,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.38,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Fiorenza",
@@ -68,7 +73,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.38,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Gallia",
@@ -79,7 +85,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.38,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       },
       {
         "name": "Helvetia",
@@ -90,7 +97,8 @@
         "richTaxRate": 0.14,
         "educationSpending": 0.55,
         "militarySpending": 0.38,
-        "administrationSpending": 0.45
+        "administrationSpending": 0.45,
+        "treasury": 1500
       }
     ],
     "markets": [
@@ -173,31 +181,18 @@
         "population": 18000,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 7.0
+          "grain": 38.5
         },
         "pops": [
           {
-            "size": 7560,
+            "size": 12060,
             "popType": "farmers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.18,
-            "cash": 25,
-            "employedCount": 7334,
-            "unemployedCount": 226,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4500,
-            "popType": "laborers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.18,
-            "cash": 20,
-            "employedCount": 4365,
-            "unemployedCount": 135,
+            "cash": 45,
+            "employedCount": 11699,
+            "unemployedCount": 361,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -293,27 +288,14 @@
         },
         "pops": [
           {
-            "size": 7833,
-            "popType": "farmers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.187,
-            "cash": 25,
-            "employedCount": 7599,
-            "unemployedCount": 234,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4662,
+            "size": 12495,
             "popType": "laborers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.187,
-            "cash": 20,
-            "employedCount": 4523,
-            "unemployedCount": 139,
+            "cash": 45,
+            "employedCount": 12122,
+            "unemployedCount": 373,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -409,27 +391,14 @@
         },
         "pops": [
           {
-            "size": 8106,
-            "popType": "farmers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.194,
-            "cash": 25,
-            "employedCount": 7863,
-            "unemployedCount": 243,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4825,
+            "size": 12931,
             "popType": "laborers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.194,
-            "cash": 20,
-            "employedCount": 4681,
-            "unemployedCount": 144,
+            "cash": 45,
+            "employedCount": 12544,
+            "unemployedCount": 387,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -525,27 +494,14 @@
         },
         "pops": [
           {
-            "size": 8379,
-            "popType": "farmers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.201,
-            "cash": 25,
-            "employedCount": 8128,
-            "unemployedCount": 251,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4987,
+            "size": 13366,
             "popType": "laborers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.201,
-            "cash": 20,
-            "employedCount": 4838,
-            "unemployedCount": 149,
+            "cash": 45,
+            "employedCount": 12966,
+            "unemployedCount": 400,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -641,27 +597,14 @@
         },
         "pops": [
           {
-            "size": 8652,
-            "popType": "farmers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.208,
-            "cash": 25,
-            "employedCount": 8393,
-            "unemployedCount": 259,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5150,
+            "size": 13802,
             "popType": "laborers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.208,
-            "cash": 20,
-            "employedCount": 4996,
-            "unemployedCount": 154,
+            "cash": 45,
+            "employedCount": 13389,
+            "unemployedCount": 413,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -753,31 +696,18 @@
         "population": 21250,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 5.4
+          "fish": 29.7
         },
         "pops": [
           {
-            "size": 8925,
-            "popType": "farmers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.215,
-            "cash": 25,
-            "employedCount": 8658,
-            "unemployedCount": 267,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5312,
+            "size": 14237,
             "popType": "laborers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.215,
-            "cash": 20,
-            "employedCount": 5153,
-            "unemployedCount": 159,
+            "cash": 45,
+            "employedCount": 13811,
+            "unemployedCount": 426,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -869,31 +799,18 @@
         "population": 21900,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 5.0
+          "grain": 27.5
         },
         "pops": [
           {
-            "size": 9198,
+            "size": 14673,
             "popType": "farmers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.222,
-            "cash": 25,
-            "employedCount": 8923,
-            "unemployedCount": 275,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5475,
-            "popType": "laborers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.222,
-            "cash": 20,
-            "employedCount": 5311,
-            "unemployedCount": 164,
+            "cash": 45,
+            "employedCount": 14234,
+            "unemployedCount": 439,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -989,27 +906,14 @@
         },
         "pops": [
           {
-            "size": 9471,
-            "popType": "farmers",
-            "culture": "albionese",
-            "religion": "reformed",
-            "literacy": 0.229,
-            "cash": 25,
-            "employedCount": 9187,
-            "unemployedCount": 284,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5637,
+            "size": 15108,
             "popType": "laborers",
             "culture": "albionese",
             "religion": "reformed",
             "literacy": 0.229,
-            "cash": 20,
-            "employedCount": 5468,
-            "unemployedCount": 169,
+            "cash": 45,
+            "employedCount": 14655,
+            "unemployedCount": 453,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1105,27 +1009,14 @@
         },
         "pops": [
           {
-            "size": 7938,
-            "popType": "farmers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.205,
-            "cash": 25,
-            "employedCount": 7700,
-            "unemployedCount": 238,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4725,
+            "size": 12663,
             "popType": "laborers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.205,
-            "cash": 20,
-            "employedCount": 4584,
-            "unemployedCount": 141,
+            "cash": 45,
+            "employedCount": 12284,
+            "unemployedCount": 379,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1221,27 +1112,14 @@
         },
         "pops": [
           {
-            "size": 8211,
-            "popType": "farmers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.212,
-            "cash": 25,
-            "employedCount": 7965,
-            "unemployedCount": 246,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4887,
+            "size": 13098,
             "popType": "laborers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.212,
-            "cash": 20,
-            "employedCount": 4741,
-            "unemployedCount": 146,
+            "cash": 45,
+            "employedCount": 12706,
+            "unemployedCount": 392,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1337,27 +1215,14 @@
         },
         "pops": [
           {
-            "size": 8484,
-            "popType": "farmers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.219,
-            "cash": 25,
-            "employedCount": 8230,
-            "unemployedCount": 254,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5050,
+            "size": 13534,
             "popType": "laborers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.219,
-            "cash": 20,
-            "employedCount": 4899,
-            "unemployedCount": 151,
+            "cash": 45,
+            "employedCount": 13129,
+            "unemployedCount": 405,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1453,27 +1318,14 @@
         },
         "pops": [
           {
-            "size": 8757,
-            "popType": "farmers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.226,
-            "cash": 25,
-            "employedCount": 8495,
-            "unemployedCount": 262,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5212,
+            "size": 13969,
             "popType": "laborers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.226,
-            "cash": 20,
-            "employedCount": 5056,
-            "unemployedCount": 156,
+            "cash": 45,
+            "employedCount": 13551,
+            "unemployedCount": 418,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1565,31 +1417,18 @@
         "population": 21500,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 5.6
+          "fish": 30.8
         },
         "pops": [
           {
-            "size": 9030,
-            "popType": "farmers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.233,
-            "cash": 25,
-            "employedCount": 8760,
-            "unemployedCount": 270,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5375,
+            "size": 14405,
             "popType": "laborers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.233,
-            "cash": 20,
-            "employedCount": 5214,
-            "unemployedCount": 161,
+            "cash": 45,
+            "employedCount": 13974,
+            "unemployedCount": 431,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1681,31 +1520,18 @@
         "population": 22150,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 6.0
+          "grain": 33.0
         },
         "pops": [
           {
-            "size": 9303,
+            "size": 14840,
             "popType": "farmers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.24,
-            "cash": 25,
-            "employedCount": 9024,
-            "unemployedCount": 279,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5537,
-            "popType": "laborers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.24,
-            "cash": 20,
-            "employedCount": 5371,
-            "unemployedCount": 166,
+            "cash": 45,
+            "employedCount": 14395,
+            "unemployedCount": 445,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1801,27 +1627,14 @@
         },
         "pops": [
           {
-            "size": 9576,
-            "popType": "farmers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.247,
-            "cash": 25,
-            "employedCount": 9289,
-            "unemployedCount": 287,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5700,
+            "size": 15276,
             "popType": "laborers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.247,
-            "cash": 20,
-            "employedCount": 5529,
-            "unemployedCount": 171,
+            "cash": 45,
+            "employedCount": 14818,
+            "unemployedCount": 458,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -1913,31 +1726,18 @@
         "population": 23450,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 8.4
+          "grain": 46.2
         },
         "pops": [
           {
-            "size": 9849,
+            "size": 15711,
             "popType": "farmers",
             "culture": "bretorian",
             "religion": "catholic",
             "literacy": 0.254,
-            "cash": 25,
-            "employedCount": 9554,
-            "unemployedCount": 295,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5862,
-            "popType": "laborers",
-            "culture": "bretorian",
-            "religion": "catholic",
-            "literacy": 0.254,
-            "cash": 20,
-            "employedCount": 5687,
-            "unemployedCount": 175,
+            "cash": 45,
+            "employedCount": 15241,
+            "unemployedCount": 470,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2033,27 +1833,14 @@
         },
         "pops": [
           {
-            "size": 8316,
-            "popType": "farmers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.23,
-            "cash": 25,
-            "employedCount": 8067,
-            "unemployedCount": 249,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 4950,
+            "size": 13266,
             "popType": "laborers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.23,
-            "cash": 20,
-            "employedCount": 4802,
-            "unemployedCount": 148,
+            "cash": 45,
+            "employedCount": 12869,
+            "unemployedCount": 397,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2149,27 +1936,14 @@
         },
         "pops": [
           {
-            "size": 8589,
-            "popType": "farmers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.237,
-            "cash": 25,
-            "employedCount": 8332,
-            "unemployedCount": 257,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5112,
+            "size": 13701,
             "popType": "laborers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.237,
-            "cash": 20,
-            "employedCount": 4959,
-            "unemployedCount": 153,
+            "cash": 45,
+            "employedCount": 13291,
+            "unemployedCount": 410,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2265,27 +2039,14 @@
         },
         "pops": [
           {
-            "size": 8862,
-            "popType": "farmers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.244,
-            "cash": 25,
-            "employedCount": 8597,
-            "unemployedCount": 265,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5275,
+            "size": 14137,
             "popType": "laborers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.244,
-            "cash": 20,
-            "employedCount": 5117,
-            "unemployedCount": 158,
+            "cash": 45,
+            "employedCount": 13714,
+            "unemployedCount": 423,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2377,31 +2138,18 @@
         "population": 21750,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 6.6
+          "fish": 36.3
         },
         "pops": [
           {
-            "size": 9135,
-            "popType": "farmers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.251,
-            "cash": 25,
-            "employedCount": 8861,
-            "unemployedCount": 274,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5437,
+            "size": 14572,
             "popType": "laborers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.251,
-            "cash": 20,
-            "employedCount": 5274,
-            "unemployedCount": 163,
+            "cash": 45,
+            "employedCount": 14135,
+            "unemployedCount": 437,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2493,31 +2241,18 @@
         "population": 22400,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 6.2
+          "grain": 34.1
         },
         "pops": [
           {
-            "size": 9408,
+            "size": 15008,
             "popType": "farmers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.258,
-            "cash": 25,
-            "employedCount": 9126,
-            "unemployedCount": 282,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5600,
-            "popType": "laborers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.258,
-            "cash": 20,
-            "employedCount": 5432,
-            "unemployedCount": 168,
+            "cash": 45,
+            "employedCount": 14558,
+            "unemployedCount": 450,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2613,27 +2348,14 @@
         },
         "pops": [
           {
-            "size": 9681,
-            "popType": "farmers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.265,
-            "cash": 25,
-            "employedCount": 9391,
-            "unemployedCount": 290,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5762,
+            "size": 15443,
             "popType": "laborers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.265,
-            "cash": 20,
-            "employedCount": 5590,
-            "unemployedCount": 172,
+            "cash": 45,
+            "employedCount": 14981,
+            "unemployedCount": 462,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2725,31 +2447,18 @@
         "population": 23700,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 8.68
+          "grain": 47.74
         },
         "pops": [
           {
-            "size": 9954,
+            "size": 15879,
             "popType": "farmers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.272,
-            "cash": 25,
-            "employedCount": 9656,
-            "unemployedCount": 298,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5925,
-            "popType": "laborers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.272,
-            "cash": 20,
-            "employedCount": 5748,
-            "unemployedCount": 177,
+            "cash": 45,
+            "employedCount": 15404,
+            "unemployedCount": 475,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2845,27 +2554,14 @@
         },
         "pops": [
           {
-            "size": 10227,
-            "popType": "farmers",
-            "culture": "caledonian",
-            "religion": "reformed",
-            "literacy": 0.279,
-            "cash": 25,
-            "employedCount": 9921,
-            "unemployedCount": 306,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6087,
+            "size": 16314,
             "popType": "laborers",
             "culture": "caledonian",
             "religion": "reformed",
             "literacy": 0.279,
-            "cash": 20,
-            "employedCount": 5905,
-            "unemployedCount": 182,
+            "cash": 45,
+            "employedCount": 15826,
+            "unemployedCount": 488,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -2961,27 +2657,14 @@
         },
         "pops": [
           {
-            "size": 8694,
-            "popType": "farmers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.255,
-            "cash": 25,
-            "employedCount": 8434,
-            "unemployedCount": 260,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5175,
+            "size": 13869,
             "popType": "laborers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.255,
-            "cash": 20,
-            "employedCount": 5020,
-            "unemployedCount": 155,
+            "cash": 45,
+            "employedCount": 13454,
+            "unemployedCount": 415,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3077,27 +2760,14 @@
         },
         "pops": [
           {
-            "size": 8967,
-            "popType": "farmers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.262,
-            "cash": 25,
-            "employedCount": 8698,
-            "unemployedCount": 269,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5337,
+            "size": 14304,
             "popType": "laborers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.262,
-            "cash": 20,
-            "employedCount": 5177,
-            "unemployedCount": 160,
+            "cash": 45,
+            "employedCount": 13875,
+            "unemployedCount": 429,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3189,31 +2859,18 @@
         "population": 22000,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 5.0
+          "fish": 27.5
         },
         "pops": [
           {
-            "size": 9240,
-            "popType": "farmers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.269,
-            "cash": 25,
-            "employedCount": 8963,
-            "unemployedCount": 277,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5500,
+            "size": 14740,
             "popType": "laborers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.269,
-            "cash": 20,
-            "employedCount": 5335,
-            "unemployedCount": 165,
+            "cash": 45,
+            "employedCount": 14298,
+            "unemployedCount": 442,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3305,31 +2962,18 @@
         "population": 22650,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 5.4
+          "grain": 29.7
         },
         "pops": [
           {
-            "size": 9513,
+            "size": 15175,
             "popType": "farmers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.276,
-            "cash": 25,
-            "employedCount": 9228,
-            "unemployedCount": 285,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5662,
-            "popType": "laborers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.276,
-            "cash": 20,
-            "employedCount": 5493,
-            "unemployedCount": 169,
+            "cash": 45,
+            "employedCount": 14721,
+            "unemployedCount": 454,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3425,27 +3069,14 @@
         },
         "pops": [
           {
-            "size": 9786,
-            "popType": "farmers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.283,
-            "cash": 25,
-            "employedCount": 9493,
-            "unemployedCount": 293,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5825,
+            "size": 15611,
             "popType": "laborers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.283,
-            "cash": 20,
-            "employedCount": 5651,
-            "unemployedCount": 174,
+            "cash": 45,
+            "employedCount": 15144,
+            "unemployedCount": 467,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3537,31 +3168,18 @@
         "population": 23950,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 7.56
+          "grain": 41.58
         },
         "pops": [
           {
-            "size": 10059,
+            "size": 16046,
             "popType": "farmers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.29,
-            "cash": 25,
-            "employedCount": 9758,
-            "unemployedCount": 301,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5987,
-            "popType": "laborers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.29,
-            "cash": 20,
-            "employedCount": 5808,
-            "unemployedCount": 179,
+            "cash": 45,
+            "employedCount": 15566,
+            "unemployedCount": 480,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3657,27 +3275,14 @@
         },
         "pops": [
           {
-            "size": 10332,
-            "popType": "farmers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.297,
-            "cash": 25,
-            "employedCount": 10023,
-            "unemployedCount": 309,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6150,
+            "size": 16482,
             "popType": "laborers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.297,
-            "cash": 20,
-            "employedCount": 5966,
-            "unemployedCount": 184,
+            "cash": 45,
+            "employedCount": 15989,
+            "unemployedCount": 493,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3773,27 +3378,14 @@
         },
         "pops": [
           {
-            "size": 10605,
-            "popType": "farmers",
-            "culture": "dalmiran",
-            "religion": "orthodox",
-            "literacy": 0.304,
-            "cash": 25,
-            "employedCount": 10287,
-            "unemployedCount": 318,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6312,
+            "size": 16917,
             "popType": "laborers",
             "culture": "dalmiran",
             "religion": "orthodox",
             "literacy": 0.304,
-            "cash": 20,
-            "employedCount": 6123,
-            "unemployedCount": 189,
+            "cash": 45,
+            "employedCount": 16410,
+            "unemployedCount": 507,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -3889,27 +3481,14 @@
         },
         "pops": [
           {
-            "size": 9072,
-            "popType": "farmers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.28,
-            "cash": 25,
-            "employedCount": 8800,
-            "unemployedCount": 272,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5400,
+            "size": 14472,
             "popType": "laborers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.28,
-            "cash": 20,
-            "employedCount": 5238,
-            "unemployedCount": 162,
+            "cash": 45,
+            "employedCount": 14038,
+            "unemployedCount": 434,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4001,31 +3580,18 @@
         "population": 22250,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 6.0
+          "fish": 33.0
         },
         "pops": [
           {
-            "size": 9345,
-            "popType": "farmers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.287,
-            "cash": 25,
-            "employedCount": 9065,
-            "unemployedCount": 280,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5562,
+            "size": 14907,
             "popType": "laborers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.287,
-            "cash": 20,
-            "employedCount": 5396,
-            "unemployedCount": 166,
+            "cash": 45,
+            "employedCount": 14461,
+            "unemployedCount": 446,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4117,31 +3683,18 @@
         "population": 22900,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 5.6
+          "grain": 30.8
         },
         "pops": [
           {
-            "size": 9618,
+            "size": 15343,
             "popType": "farmers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.294,
-            "cash": 25,
-            "employedCount": 9330,
-            "unemployedCount": 288,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5725,
-            "popType": "laborers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.294,
-            "cash": 20,
-            "employedCount": 5554,
-            "unemployedCount": 171,
+            "cash": 45,
+            "employedCount": 14884,
+            "unemployedCount": 459,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4237,27 +3790,14 @@
         },
         "pops": [
           {
-            "size": 9891,
-            "popType": "farmers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.301,
-            "cash": 25,
-            "employedCount": 9595,
-            "unemployedCount": 296,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5887,
+            "size": 15778,
             "popType": "laborers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.301,
-            "cash": 20,
-            "employedCount": 5711,
-            "unemployedCount": 176,
+            "cash": 45,
+            "employedCount": 15306,
+            "unemployedCount": 472,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4349,31 +3889,18 @@
         "population": 24200,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 7.84
+          "grain": 43.12
         },
         "pops": [
           {
-            "size": 10164,
+            "size": 16214,
             "popType": "farmers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.308,
-            "cash": 25,
-            "employedCount": 9860,
-            "unemployedCount": 304,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6050,
-            "popType": "laborers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.308,
-            "cash": 20,
-            "employedCount": 5869,
-            "unemployedCount": 181,
+            "cash": 45,
+            "employedCount": 15729,
+            "unemployedCount": 485,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4469,27 +3996,14 @@
         },
         "pops": [
           {
-            "size": 10437,
-            "popType": "farmers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.315,
-            "cash": 25,
-            "employedCount": 10124,
-            "unemployedCount": 313,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6212,
+            "size": 16649,
             "popType": "laborers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.315,
-            "cash": 20,
-            "employedCount": 6026,
-            "unemployedCount": 186,
+            "cash": 45,
+            "employedCount": 16150,
+            "unemployedCount": 499,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4585,27 +4099,14 @@
         },
         "pops": [
           {
-            "size": 10710,
-            "popType": "farmers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.322,
-            "cash": 25,
-            "employedCount": 10389,
-            "unemployedCount": 321,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6375,
+            "size": 17085,
             "popType": "laborers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.322,
-            "cash": 20,
-            "employedCount": 6184,
-            "unemployedCount": 191,
+            "cash": 45,
+            "employedCount": 16573,
+            "unemployedCount": 512,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4701,27 +4202,14 @@
         },
         "pops": [
           {
-            "size": 10983,
-            "popType": "farmers",
-            "culture": "ester",
-            "religion": "protestant",
-            "literacy": 0.329,
-            "cash": 25,
-            "employedCount": 10654,
-            "unemployedCount": 329,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6537,
+            "size": 17520,
             "popType": "laborers",
             "culture": "ester",
             "religion": "protestant",
             "literacy": 0.329,
-            "cash": 20,
-            "employedCount": 6341,
-            "unemployedCount": 196,
+            "cash": 45,
+            "employedCount": 16995,
+            "unemployedCount": 525,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4813,31 +4301,18 @@
         "population": 22500,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 6.2
+          "fish": 34.1
         },
         "pops": [
           {
-            "size": 9450,
-            "popType": "farmers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.305,
-            "cash": 25,
-            "employedCount": 9167,
-            "unemployedCount": 283,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5625,
+            "size": 15075,
             "popType": "laborers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.305,
-            "cash": 20,
-            "employedCount": 5457,
-            "unemployedCount": 168,
+            "cash": 45,
+            "employedCount": 14624,
+            "unemployedCount": 451,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -4929,31 +4404,18 @@
         "population": 23150,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 6.6
+          "grain": 36.3
         },
         "pops": [
           {
-            "size": 9723,
+            "size": 15510,
             "popType": "farmers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.312,
-            "cash": 25,
-            "employedCount": 9432,
-            "unemployedCount": 291,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5787,
-            "popType": "laborers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.312,
-            "cash": 20,
-            "employedCount": 5614,
-            "unemployedCount": 173,
+            "cash": 45,
+            "employedCount": 15046,
+            "unemployedCount": 464,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5049,27 +4511,14 @@
         },
         "pops": [
           {
-            "size": 9996,
-            "popType": "farmers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.319,
-            "cash": 25,
-            "employedCount": 9697,
-            "unemployedCount": 299,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5950,
+            "size": 15946,
             "popType": "laborers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.319,
-            "cash": 20,
-            "employedCount": 5772,
-            "unemployedCount": 178,
+            "cash": 45,
+            "employedCount": 15469,
+            "unemployedCount": 477,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5161,31 +4610,18 @@
         "population": 24450,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 9.24
+          "grain": 50.82
         },
         "pops": [
           {
-            "size": 10269,
+            "size": 16381,
             "popType": "farmers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.326,
-            "cash": 25,
-            "employedCount": 9961,
-            "unemployedCount": 308,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6112,
-            "popType": "laborers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.326,
-            "cash": 20,
-            "employedCount": 5929,
-            "unemployedCount": 183,
+            "cash": 45,
+            "employedCount": 15890,
+            "unemployedCount": 491,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5281,27 +4717,14 @@
         },
         "pops": [
           {
-            "size": 10542,
-            "popType": "farmers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.333,
-            "cash": 25,
-            "employedCount": 10226,
-            "unemployedCount": 316,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6275,
+            "size": 16817,
             "popType": "laborers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.333,
-            "cash": 20,
-            "employedCount": 6087,
-            "unemployedCount": 188,
+            "cash": 45,
+            "employedCount": 16313,
+            "unemployedCount": 504,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5397,27 +4820,14 @@
         },
         "pops": [
           {
-            "size": 10815,
-            "popType": "farmers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.34,
-            "cash": 25,
-            "employedCount": 10491,
-            "unemployedCount": 324,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6437,
+            "size": 17252,
             "popType": "laborers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.34,
-            "cash": 20,
-            "employedCount": 6244,
-            "unemployedCount": 193,
+            "cash": 45,
+            "employedCount": 16735,
+            "unemployedCount": 517,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5513,27 +4923,14 @@
         },
         "pops": [
           {
-            "size": 11088,
-            "popType": "farmers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.347,
-            "cash": 25,
-            "employedCount": 10756,
-            "unemployedCount": 332,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6600,
+            "size": 17688,
             "popType": "laborers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.347,
-            "cash": 20,
-            "employedCount": 6402,
-            "unemployedCount": 198,
+            "cash": 45,
+            "employedCount": 17158,
+            "unemployedCount": 530,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5629,27 +5026,14 @@
         },
         "pops": [
           {
-            "size": 11361,
-            "popType": "farmers",
-            "culture": "fiorentine",
-            "religion": "catholic",
-            "literacy": 0.354,
-            "cash": 25,
-            "employedCount": 11021,
-            "unemployedCount": 340,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6762,
+            "size": 18123,
             "popType": "laborers",
             "culture": "fiorentine",
             "religion": "catholic",
             "literacy": 0.354,
-            "cash": 20,
-            "employedCount": 6560,
-            "unemployedCount": 202,
+            "cash": 45,
+            "employedCount": 17581,
+            "unemployedCount": 542,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5741,31 +5125,18 @@
         "population": 23400,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 5.0
+          "grain": 27.5
         },
         "pops": [
           {
-            "size": 9828,
+            "size": 15678,
             "popType": "farmers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.33,
-            "cash": 25,
-            "employedCount": 9534,
-            "unemployedCount": 294,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 5850,
-            "popType": "laborers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.33,
-            "cash": 20,
-            "employedCount": 5675,
-            "unemployedCount": 175,
+            "cash": 45,
+            "employedCount": 15209,
+            "unemployedCount": 469,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5861,27 +5232,14 @@
         },
         "pops": [
           {
-            "size": 10101,
-            "popType": "farmers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.337,
-            "cash": 25,
-            "employedCount": 9798,
-            "unemployedCount": 303,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6012,
+            "size": 16113,
             "popType": "laborers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.337,
-            "cash": 20,
-            "employedCount": 5832,
-            "unemployedCount": 180,
+            "cash": 45,
+            "employedCount": 15630,
+            "unemployedCount": 483,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -5973,31 +5331,18 @@
         "population": 24700,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 7.0
+          "grain": 38.5
         },
         "pops": [
           {
-            "size": 10374,
+            "size": 16549,
             "popType": "farmers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.344,
-            "cash": 25,
-            "employedCount": 10063,
-            "unemployedCount": 311,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6175,
-            "popType": "laborers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.344,
-            "cash": 20,
-            "employedCount": 5990,
-            "unemployedCount": 185,
+            "cash": 45,
+            "employedCount": 16053,
+            "unemployedCount": 496,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6093,27 +5438,14 @@
         },
         "pops": [
           {
-            "size": 10647,
-            "popType": "farmers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.351,
-            "cash": 25,
-            "employedCount": 10328,
-            "unemployedCount": 319,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6337,
+            "size": 16984,
             "popType": "laborers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.351,
-            "cash": 20,
-            "employedCount": 6147,
-            "unemployedCount": 190,
+            "cash": 45,
+            "employedCount": 16475,
+            "unemployedCount": 509,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6209,27 +5541,14 @@
         },
         "pops": [
           {
-            "size": 10920,
-            "popType": "farmers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.358,
-            "cash": 25,
-            "employedCount": 10593,
-            "unemployedCount": 327,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6500,
+            "size": 17420,
             "popType": "laborers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.358,
-            "cash": 20,
-            "employedCount": 6305,
-            "unemployedCount": 195,
+            "cash": 45,
+            "employedCount": 16898,
+            "unemployedCount": 522,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6325,27 +5644,14 @@
         },
         "pops": [
           {
-            "size": 11193,
-            "popType": "farmers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.365,
-            "cash": 25,
-            "employedCount": 10858,
-            "unemployedCount": 335,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6662,
+            "size": 17855,
             "popType": "laborers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.365,
-            "cash": 20,
-            "employedCount": 6463,
-            "unemployedCount": 199,
+            "cash": 45,
+            "employedCount": 17321,
+            "unemployedCount": 534,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6441,27 +5747,14 @@
         },
         "pops": [
           {
-            "size": 11466,
-            "popType": "farmers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.372,
-            "cash": 25,
-            "employedCount": 11123,
-            "unemployedCount": 343,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6825,
+            "size": 18291,
             "popType": "laborers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.372,
-            "cash": 20,
-            "employedCount": 6621,
-            "unemployedCount": 204,
+            "cash": 45,
+            "employedCount": 17744,
+            "unemployedCount": 547,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6553,31 +5846,18 @@
         "population": 27950,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 5.4
+          "fish": 29.7
         },
         "pops": [
           {
-            "size": 11739,
-            "popType": "farmers",
-            "culture": "gallian",
-            "religion": "catholic",
-            "literacy": 0.379,
-            "cash": 25,
-            "employedCount": 11387,
-            "unemployedCount": 352,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6987,
+            "size": 18726,
             "popType": "laborers",
             "culture": "gallian",
             "religion": "catholic",
             "literacy": 0.379,
-            "cash": 20,
-            "employedCount": 6778,
-            "unemployedCount": 209,
+            "cash": 45,
+            "employedCount": 18165,
+            "unemployedCount": 561,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6673,27 +5953,14 @@
         },
         "pops": [
           {
-            "size": 10206,
-            "popType": "farmers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.355,
-            "cash": 25,
-            "employedCount": 9900,
-            "unemployedCount": 306,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6075,
+            "size": 16281,
             "popType": "laborers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.355,
-            "cash": 20,
-            "employedCount": 5893,
-            "unemployedCount": 182,
+            "cash": 45,
+            "employedCount": 15793,
+            "unemployedCount": 488,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6785,31 +6052,18 @@
         "population": 24950,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 8.4
+          "grain": 46.2
         },
         "pops": [
           {
-            "size": 10479,
+            "size": 16716,
             "popType": "farmers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.362,
-            "cash": 25,
-            "employedCount": 10165,
-            "unemployedCount": 314,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6237,
-            "popType": "laborers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.362,
-            "cash": 20,
-            "employedCount": 6050,
-            "unemployedCount": 187,
+            "cash": 45,
+            "employedCount": 16215,
+            "unemployedCount": 501,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -6905,27 +6159,14 @@
         },
         "pops": [
           {
-            "size": 10752,
-            "popType": "farmers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.369,
-            "cash": 25,
-            "employedCount": 10430,
-            "unemployedCount": 322,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6400,
+            "size": 17152,
             "popType": "laborers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.369,
-            "cash": 20,
-            "employedCount": 6208,
-            "unemployedCount": 192,
+            "cash": 45,
+            "employedCount": 16638,
+            "unemployedCount": 514,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -7021,27 +6262,14 @@
         },
         "pops": [
           {
-            "size": 11025,
-            "popType": "farmers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.376,
-            "cash": 25,
-            "employedCount": 10695,
-            "unemployedCount": 330,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6562,
+            "size": 17587,
             "popType": "laborers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.376,
-            "cash": 20,
-            "employedCount": 6366,
-            "unemployedCount": 196,
+            "cash": 45,
+            "employedCount": 17061,
+            "unemployedCount": 526,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -7137,27 +6365,14 @@
         },
         "pops": [
           {
-            "size": 11298,
-            "popType": "farmers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.383,
-            "cash": 25,
-            "employedCount": 10960,
-            "unemployedCount": 338,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6725,
+            "size": 18023,
             "popType": "laborers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.383,
-            "cash": 20,
-            "employedCount": 6524,
-            "unemployedCount": 201,
+            "cash": 45,
+            "employedCount": 17484,
+            "unemployedCount": 539,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -7253,27 +6468,14 @@
         },
         "pops": [
           {
-            "size": 11571,
-            "popType": "farmers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.39,
-            "cash": 25,
-            "employedCount": 11224,
-            "unemployedCount": 347,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 6887,
+            "size": 18458,
             "popType": "laborers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.39,
-            "cash": 20,
-            "employedCount": 6681,
-            "unemployedCount": 206,
+            "cash": 45,
+            "employedCount": 17905,
+            "unemployedCount": 553,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -7365,31 +6567,18 @@
         "population": 28200,
         "rgoType": "fishery",
         "outputsPerTick": {
-          "fish": 5.6
+          "fish": 30.8
         },
         "pops": [
           {
-            "size": 11844,
-            "popType": "farmers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.397,
-            "cash": 25,
-            "employedCount": 11489,
-            "unemployedCount": 355,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 7050,
+            "size": 18894,
             "popType": "laborers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.397,
-            "cash": 20,
-            "employedCount": 6839,
-            "unemployedCount": 211,
+            "cash": 45,
+            "employedCount": 18328,
+            "unemployedCount": 566,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18
@@ -7481,31 +6670,18 @@
         "population": 28850,
         "rgoType": "grain_farm",
         "outputsPerTick": {
-          "grain": 6.0
+          "grain": 33.0
         },
         "pops": [
           {
-            "size": 12117,
+            "size": 19329,
             "popType": "farmers",
             "culture": "helvetian",
             "religion": "reformed",
             "literacy": 0.404,
-            "cash": 25,
-            "employedCount": 11754,
-            "unemployedCount": 363,
-            "lifeNeedsFulfillment": 0.88,
-            "everydayNeedsFulfillment": 0.72,
-            "luxuryNeedsFulfillment": 0.18
-          },
-          {
-            "size": 7212,
-            "popType": "laborers",
-            "culture": "helvetian",
-            "religion": "reformed",
-            "literacy": 0.404,
-            "cash": 20,
-            "employedCount": 6996,
-            "unemployedCount": 216,
+            "cash": 45,
+            "employedCount": 18750,
+            "unemployedCount": 579,
             "lifeNeedsFulfillment": 0.88,
             "everydayNeedsFulfillment": 0.72,
             "luxuryNeedsFulfillment": 0.18

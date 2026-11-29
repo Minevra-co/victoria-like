@@ -57,7 +57,8 @@ public sealed class WorldSnapshotDocument
             RichTaxRate = country.RichTaxRate,
             EducationSpending = country.EducationSpending,
             MilitarySpending = country.MilitarySpending,
-            AdministrationSpending = country.AdministrationSpending
+            AdministrationSpending = country.AdministrationSpending,
+            Stockpile = new Dictionary<string, decimal>(country.Stockpile)
         });
 
     public IEnumerable<Market> ToMarkets() =>
@@ -79,6 +80,8 @@ public sealed class WorldSnapshotDocument
             RgoType = province.RgoType,
             OutputsPerTick = new Dictionary<string, decimal>(province.OutputsPerTick),
             NeedsFulfillment = province.NeedsFulfillment,
+            Stockpile = new Dictionary<string, decimal>(province.Stockpile),
+            Infrastructure = province.Infrastructure,
             PopGroups = province.PopGroups
                 .Select(pop => new PopGroup(
                     pop.Id,
@@ -347,6 +350,7 @@ public sealed class CountrySnapshotDto
     public decimal EducationSpending { get; set; } = 0.5m;
     public decimal MilitarySpending { get; set; } = 0.5m;
     public decimal AdministrationSpending { get; set; } = 0.5m;
+    public Dictionary<string, decimal> Stockpile { get; set; } = new();
 }
 
 public sealed class MarketSnapshotDto
@@ -368,6 +372,8 @@ public sealed class ProvinceSnapshotDto
     public string RgoType { get; set; } = "grain_farm";
     public Dictionary<string, decimal> OutputsPerTick { get; set; } = new();
     public decimal NeedsFulfillment { get; set; } = 1.0m;
+    public Dictionary<string, decimal> Stockpile { get; set; } = new();
+    public decimal Infrastructure { get; set; }
     public List<PopGroupSnapshotDto> PopGroups { get; set; } = new();
 }
 
@@ -536,7 +542,8 @@ public sealed class WorldSnapshotService : IWorldSnapshotService
                     RichTaxRate = country.RichTaxRate,
                     EducationSpending = country.EducationSpending,
                     MilitarySpending = country.MilitarySpending,
-                    AdministrationSpending = country.AdministrationSpending
+                    AdministrationSpending = country.AdministrationSpending,
+                    Stockpile = new Dictionary<string, decimal>(country.Stockpile)
                 })
                 .ToList(),
             Markets = snapshot.Markets
@@ -560,6 +567,8 @@ public sealed class WorldSnapshotService : IWorldSnapshotService
                     RgoType = province.RgoType,
                     OutputsPerTick = new Dictionary<string, decimal>(province.OutputsPerTick),
                     NeedsFulfillment = province.NeedsFulfillment,
+                    Stockpile = new Dictionary<string, decimal>(province.Stockpile),
+                    Infrastructure = province.Infrastructure,
                     PopGroups = province.PopGroups
                         .Select(pop => new PopGroupSnapshotDto
                         {

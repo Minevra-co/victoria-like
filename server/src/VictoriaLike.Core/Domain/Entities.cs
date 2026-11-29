@@ -19,6 +19,8 @@ public class Country
     public decimal MilitarySpending { get; set; } = 0.5m;
     public decimal AdministrationSpending { get; set; } = 0.5m;
 
+    public Dictionary<string, decimal> Stockpile { get; set; } = new();
+
     public Country() { }
 
     public Country(CountryId id, string name, string tag, int taxRate = 10)
@@ -40,6 +42,8 @@ public class Province
     public string RgoType { get; set; } = "grain_farm";
     public Dictionary<string, decimal> OutputsPerTick { get; set; } = new();
     public decimal NeedsFulfillment { get; set; } = 1.0m;
+    public Dictionary<string, decimal> Stockpile { get; set; } = new();
+    public decimal Infrastructure { get; set; }
     public List<PopGroup> PopGroups { get; set; } = new();
 
     public Province() { }

@@ -74,6 +74,9 @@ public class CountryDef
 
     [JsonPropertyName("administrationSpending")]
     public decimal AdministrationSpending { get; set; } = 0.5m;
+
+    [JsonPropertyName("treasury")]
+    public decimal Treasury { get; set; }
 }
 
 public class MarketDef
@@ -531,7 +534,8 @@ public class ScenarioLoader : IScenarioLoader
                 RichTaxRate = def.RichTaxRate ?? -1m,
                 EducationSpending = def.EducationSpending,
                 MilitarySpending = def.MilitarySpending,
-                AdministrationSpending = def.AdministrationSpending
+                AdministrationSpending = def.AdministrationSpending,
+                Treasury = def.Treasury
             };
             countries.Add(country);
             countryTagMap[def.Tag] = id;

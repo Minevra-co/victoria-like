@@ -15,15 +15,15 @@ namespace VictoriaLike.Core.Tests;
 public sealed class EmploymentAssignmentStageTests
 {
     [Fact]
-    public void EmploymentAssignment_AssignsFarmersToFarmRgoAndTracksUnemployment()
+    public void EmploymentAssignment_EmploysEveryFarmerOnAFarmAndNoLaborers()
     {
         var world = CreateWorld();
-        world.Pops["farmers"].Size = 5_000;
+        world.Pops["farmers"].Size = 30_000;
 
         new EmploymentAssignmentStage().Execute(CreateContext(world));
 
-        Assert.Equal(4_000, world.Pops["farmers"].EmployedCount);
-        Assert.Equal(1_000, world.Pops["farmers"].UnemployedCount);
+        Assert.Equal(30_000, world.Pops["farmers"].EmployedCount);
+        Assert.Equal(0, world.Pops["farmers"].UnemployedCount);
         Assert.Equal(0, world.Pops["laborers"].EmployedCount);
         Assert.Equal(4_000, world.Pops["laborers"].UnemployedCount);
     }

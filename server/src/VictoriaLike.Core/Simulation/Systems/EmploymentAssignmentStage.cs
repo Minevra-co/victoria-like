@@ -7,7 +7,6 @@ namespace VictoriaLike.Core.Simulation.Systems;
 
 public sealed class EmploymentAssignmentStage : ISimulationStage
 {
-    private const int RgoBaseCapacity = 4_000;
     private const int CraftsmenJobsPerFactoryLevel = 1_000;
     private const int ClerkJobsPerFactoryLevel = 250;
 
@@ -36,9 +35,9 @@ public sealed class EmploymentAssignmentStage : ISimulationStage
     {
         foreach (var province in context.World.Provinces.Values.OrderBy(province => province.Id, StringComparer.Ordinal))
         {
-            var workerType = RgoWorkerType(province.RgoType);
-            var capacity = RgoCapacity(province);
-            AssignPopGroupJobs(context, province.PopulationIds, workerType, capacity);
+            // As in Victoria II, an RGO is sized to the province: every farmer on a farm (or
+            // laborer at a mine) has a job. Output still saturates in ProvinceProductionStage.
+            AssignPopGroupJobs(context, province.PopulationIds, RgoWorkerType(province.RgoType), int.MaxValue);
         }
     }
 
@@ -121,12 +120,6 @@ public sealed class EmploymentAssignmentStage : ISimulationStage
         }
 
         return assigned;
-    }
-
-    private static int RgoCapacity(ProvinceState province)
-    {
-        var infrastructureModifier = 1m + Math.Max(0m, province.Infrastructure) * 0.25m;
-        return Math.Max(0, (int)Math.Floor(RgoBaseCapacity * infrastructureModifier));
     }
 
     private static string RgoWorkerType(string rgoType) =>

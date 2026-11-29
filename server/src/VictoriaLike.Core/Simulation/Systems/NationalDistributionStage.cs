@@ -33,34 +33,38 @@ public sealed class NationalDistributionStage : ISimulationStage
                         context.World.Market.ExportsLastTick.GetValueOrDefault(stockpileEntry.Key) + exportable;
                 }
 
-                foreach (var popId in province.PopulationIds)
+                // Every POP in the province buys from the same local stockpile, so import
+                // against the province's total need rather than one POP's at a time.
+                var provinceNeeds = province.PopulationIds
+                    .Select(popId => context.World.Pops[popId])
+                    .SelectMany(pop => pop.Needs.Life.Concat(pop.Needs.Everyday)
+                        .Select(need => (good: need.Key, amount: need.Value * (pop.Size / 1000m))))
+                    .GroupBy(need => need.good)
+                    .OrderBy(group => group.Key, StringComparer.Ordinal);
+
+                foreach (var need in provinceNeeds)
                 {
-                    var pop = context.World.Pops[popId];
-                    var needs = pop.Needs.Life.Concat(pop.Needs.Everyday);
-                    foreach (var need in needs)
+                    var required = need.Sum(entry => entry.amount);
+                    var local = province.Stockpile.GetValueOrDefault(need.Key);
+
+                    if (local >= required * 0.9m)
                     {
-                        var required = need.Value * (pop.Size / 1000m);
-                        var local = province.Stockpile.GetValueOrDefault(need.Key);
-
-                        if (local >= required * 0.9m)
-                        {
-                            continue;
-                        }
-
-                        var shortfall = required - local;
-                        var national = country.Stockpile.GetValueOrDefault(need.Key);
-                        var imported = Math.Min(shortfall, national);
-
-                        if (imported <= 0m)
-                        {
-                            continue;
-                        }
-
-                        province.Stockpile[need.Key] = local + imported;
-                        country.Stockpile[need.Key] = national - imported;
-                        context.World.Market.ImportsLastTick[need.Key] =
-                            context.World.Market.ImportsLastTick.GetValueOrDefault(need.Key) + imported;
+                        continue;
                     }
+
+                    var shortfall = required - local;
+                    var national = country.Stockpile.GetValueOrDefault(need.Key);
+                    var imported = Math.Min(shortfall, national);
+
+                    if (imported <= 0m)
+                    {
+                        continue;
+                    }
+
+                    province.Stockpile[need.Key] = local + imported;
+                    country.Stockpile[need.Key] = national - imported;
+                    context.World.Market.ImportsLastTick[need.Key] =
+                        context.World.Market.ImportsLastTick.GetValueOrDefault(need.Key) + imported;
                 }
             }
         }

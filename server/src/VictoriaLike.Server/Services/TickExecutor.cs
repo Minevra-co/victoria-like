@@ -155,7 +155,8 @@ public sealed class TickExecutor
                 BuildingQueue: CommandWorldStateMapper.ToPersistedBuildingQueue(world),
                 ProvinceOutputs: world.Metrics.CompletedBuildingProvinceIds.Count > 0
                     ? CommandWorldStateMapper.ToProvinceOutputs(world, world.Metrics.CompletedBuildingProvinceIds)
-                    : null);
+                    : null,
+                Provinces: CommandWorldStateMapper.ToProvinceUpdates(world));
 
             await _worldStateDb.SaveTickResultsAsync(batch, cancellationToken);
             persistSw.Stop();

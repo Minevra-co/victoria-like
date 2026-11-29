@@ -38,7 +38,10 @@ public sealed record TickWriteBatch(
     IReadOnlyList<War> Wars,
     IReadOnlyList<BattleReport> BattleReports,
     IReadOnlyList<BuildingQueueItem> BuildingQueue,
-    IReadOnlyDictionary<string, Dictionary<string, decimal>>? ProvinceOutputs);
+    IReadOnlyDictionary<string, Dictionary<string, decimal>>? ProvinceOutputs,
+    IReadOnlyList<ProvinceSimulationUpdate> Provinces);
+
+public sealed record ProvinceSimulationUpdate(Guid Id, Dictionary<string, decimal> Stockpile, decimal Infrastructure);
 
 public interface IWorldStateDatabase
 {
@@ -151,10 +154,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.CommandText = @"
                     INSERT INTO countries (id, name, tag, tax_rate, treasury, tariff_rate,
                                            poor_tax_rate, middle_tax_rate, rich_tax_rate,
-                                           education_spending, military_spending, administration_spending)
+                                           education_spending, military_spending, administration_spending, stockpile)
                     VALUES (@id, @name, @tag, @tax_rate, @treasury, @tariff_rate,
                             @poor_tax_rate, @middle_tax_rate, @rich_tax_rate,
-                            @education_spending, @military_spending, @administration_spending);";
+                            @education_spending, @military_spending, @administration_spending, @stockpile);";
                 cmd.Parameters.AddWithValue("@id", country.Id.Value);
                 cmd.Parameters.AddWithValue("@name", country.Name);
                 cmd.Parameters.AddWithValue("@tag", country.Tag);
@@ -167,6 +170,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@education_spending", country.EducationSpending);
                 cmd.Parameters.AddWithValue("@military_spending", country.MilitarySpending);
                 cmd.Parameters.AddWithValue("@administration_spending", country.AdministrationSpending);
+                cmd.Parameters.Add(new NpgsqlParameter("@stockpile", NpgsqlDbType.Jsonb)
+                {
+                    Value = JsonSerializer.Serialize(country.Stockpile)
+                });
                 await cmd.ExecuteNonQueryAsync(cancellationToken);
             }
 
@@ -202,8 +209,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 using var cmd = connection.CreateCommand();
                 cmd.Transaction = transaction;
                 cmd.CommandText = @"
-                    INSERT INTO provinces (id, name, owner_id, market_id, population, rgo_type, outputs_per_tick, needs_fulfillment)
-                    VALUES (@id, @name, @owner_id, @market_id, @population, @rgo_type, @outputs_per_tick, @needs_fulfillment);";
+                    INSERT INTO provinces (id, name, owner_id, market_id, population, rgo_type, outputs_per_tick, needs_fulfillment,
+                                           stockpile, infrastructure)
+                    VALUES (@id, @name, @owner_id, @market_id, @population, @rgo_type, @outputs_per_tick, @needs_fulfillment,
+                            @stockpile, @infrastructure);";
                 cmd.Parameters.AddWithValue("@id", province.Id.Value);
                 cmd.Parameters.AddWithValue("@name", province.Name);
                 cmd.Parameters.AddWithValue("@owner_id", province.OwnerId.Value);
@@ -215,6 +224,11 @@ public class WorldStateDatabase : IWorldStateDatabase
                     Value = JsonSerializer.Serialize(province.OutputsPerTick)
                 });
                 cmd.Parameters.AddWithValue("@needs_fulfillment", province.NeedsFulfillment);
+                cmd.Parameters.Add(new NpgsqlParameter("@stockpile", NpgsqlDbType.Jsonb)
+                {
+                    Value = JsonSerializer.Serialize(province.Stockpile)
+                });
+                cmd.Parameters.AddWithValue("@infrastructure", province.Infrastructure);
                 await cmd.ExecuteNonQueryAsync(cancellationToken);
 
                 foreach (var pop in province.PopGroups)
@@ -363,7 +377,7 @@ public class WorldStateDatabase : IWorldStateDatabase
             cmd.CommandText = @"
                 SELECT id, name, tag, tax_rate, treasury, tariff_rate,
                        poor_tax_rate, middle_tax_rate, rich_tax_rate,
-                       education_spending, military_spending, administration_spending
+                       education_spending, military_spending, administration_spending, stockpile
                 FROM countries
                 ORDER BY tag;";
             using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
@@ -382,7 +396,9 @@ public class WorldStateDatabase : IWorldStateDatabase
                     RichTaxRate = reader.GetDecimal(8),
                     EducationSpending = reader.GetDecimal(9),
                     MilitarySpending = reader.GetDecimal(10),
-                    AdministrationSpending = reader.GetDecimal(11)
+                    AdministrationSpending = reader.GetDecimal(11),
+                    Stockpile = JsonSerializer.Deserialize<Dictionary<string, decimal>>(reader.GetString(12), JsonOptions)
+                        ?? new Dictionary<string, decimal>()
                 });
             }
         }
@@ -421,7 +437,8 @@ public class WorldStateDatabase : IWorldStateDatabase
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = @"
-                SELECT id, name, owner_id, market_id, population, rgo_type, outputs_per_tick, needs_fulfillment
+                SELECT id, name, owner_id, market_id, population, rgo_type, outputs_per_tick, needs_fulfillment,
+                       stockpile, infrastructure
                 FROM provinces
                 ORDER BY name;";
             using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
@@ -440,7 +457,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 {
                     RgoType = reader.GetString(5),
                     OutputsPerTick = outputs,
-                    NeedsFulfillment = reader.GetDecimal(7)
+                    NeedsFulfillment = reader.GetDecimal(7),
+                    Stockpile = JsonSerializer.Deserialize<Dictionary<string, decimal>>(reader.GetString(8), JsonOptions)
+                        ?? new Dictionary<string, decimal>(),
+                    Infrastructure = reader.GetDecimal(9)
                 });
             }
         }
@@ -1244,10 +1264,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.CommandText = @"
                     INSERT INTO countries (id, name, tag, tax_rate, treasury, tariff_rate,
                                            poor_tax_rate, middle_tax_rate, rich_tax_rate,
-                                           education_spending, military_spending, administration_spending)
+                                           education_spending, military_spending, administration_spending, stockpile)
                     VALUES (@id, @name, @tag, @tax_rate, @treasury, @tariff_rate,
                             @poor_tax_rate, @middle_tax_rate, @rich_tax_rate,
-                            @education_spending, @military_spending, @administration_spending)
+                            @education_spending, @military_spending, @administration_spending, @stockpile)
                     ON CONFLICT (id) DO UPDATE
                     SET name = EXCLUDED.name,
                         tag = EXCLUDED.tag,
@@ -1259,7 +1279,8 @@ public class WorldStateDatabase : IWorldStateDatabase
                         rich_tax_rate = EXCLUDED.rich_tax_rate,
                         education_spending = EXCLUDED.education_spending,
                         military_spending = EXCLUDED.military_spending,
-                        administration_spending = EXCLUDED.administration_spending;";
+                        administration_spending = EXCLUDED.administration_spending,
+                        stockpile = EXCLUDED.stockpile;";
                 cmd.Parameters.AddWithValue("@id", country.Id.Value);
                 cmd.Parameters.AddWithValue("@name", country.Name);
                 cmd.Parameters.AddWithValue("@tag", country.Tag);
@@ -1272,6 +1293,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@education_spending", country.EducationSpending);
                 cmd.Parameters.AddWithValue("@military_spending", country.MilitarySpending);
                 cmd.Parameters.AddWithValue("@administration_spending", country.AdministrationSpending);
+                cmd.Parameters.Add(new NpgsqlParameter("@stockpile", NpgsqlDbType.Jsonb)
+                {
+                    Value = JsonSerializer.Serialize(country.Stockpile)
+                });
                 await cmd.ExecuteNonQueryAsync(cancellationToken);
             }
 
@@ -1535,6 +1560,20 @@ public class WorldStateDatabase : IWorldStateDatabase
                     cmd.Parameters.AddWithValue("@id", id);
                     await cmd.ExecuteNonQueryAsync(cancellationToken);
                 }
+            }
+
+            foreach (var province in batch.Provinces)
+            {
+                using var cmd = connection.CreateCommand();
+                cmd.Transaction = transaction;
+                cmd.CommandText = "UPDATE provinces SET stockpile = @stockpile, infrastructure = @infrastructure WHERE id = @id;";
+                cmd.Parameters.Add(new NpgsqlParameter("@stockpile", NpgsqlDbType.Jsonb)
+                {
+                    Value = JsonSerializer.Serialize(province.Stockpile)
+                });
+                cmd.Parameters.AddWithValue("@infrastructure", province.Infrastructure);
+                cmd.Parameters.AddWithValue("@id", province.Id);
+                await cmd.ExecuteNonQueryAsync(cancellationToken);
             }
 
             await transaction.CommitAsync(cancellationToken);

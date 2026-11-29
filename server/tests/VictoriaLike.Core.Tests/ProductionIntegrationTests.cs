@@ -69,6 +69,20 @@ public sealed class ProductionIntegrationTests
         Assert.Contains(world.EventLog, entry => entry.StartsWith("monthly-pop-update:", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void NationalDistribution_ImportsEnoughForEveryPopSharingAProvinceStockpile()
+    {
+        var world = CreateWorld();
+        // 2.0 grain covers the farmers alone (5,000 x 0.4) but not the craftsmen, clerks and artisans too.
+        world.Provinces["farmshire"].Stockpile["grain"] = 2.0m;
+        var provinceGrainNeed = world.Provinces["farmshire"].PopulationIds
+            .Sum(popId => world.Pops[popId].Needs.Life["grain"] * world.Pops[popId].Size / 1000m);
+
+        new SimulationOrchestrator([new NationalDistributionStage()]).RunTick(world);
+
+        Assert.Equal(provinceGrainNeed, world.Provinces["farmshire"].Stockpile["grain"]);
+    }
+
     private static WorldState CreateWorld() =>
         new()
         {

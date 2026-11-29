@@ -54,6 +54,7 @@ public static class CommandWorldStateMapper
                 EducationSpending = country.EducationSpending,
                 MilitarySpending = country.MilitarySpending,
                 AdministrationSpending = country.AdministrationSpending,
+                Stockpile = new Dictionary<string, decimal>(country.Stockpile),
                 IsPlayable = true
             });
 
@@ -74,7 +75,8 @@ public static class CommandWorldStateMapper
                 OwnerId = province.OwnerId.Value.ToString(),
                 RgoType = province.RgoType,
                 OutputsPerTick = new Dictionary<string, decimal>(province.OutputsPerTick),
-                Infrastructure = 0m,
+                Stockpile = new Dictionary<string, decimal>(province.Stockpile),
+                Infrastructure = province.Infrastructure,
                 PopulationIds = provincePopIds
             };
 
@@ -243,6 +245,7 @@ public static class CommandWorldStateMapper
                 country.EducationSpending = state.EducationSpending;
                 country.MilitarySpending = state.MilitarySpending;
                 country.AdministrationSpending = state.AdministrationSpending;
+                country.Stockpile = new Dictionary<string, decimal>(state.Stockpile);
             }
             return country;
         }).ToList();
@@ -269,6 +272,14 @@ public static class CommandWorldStateMapper
             .Where(id => world.Provinces.ContainsKey(id))
             .ToDictionary(id => id, id => new Dictionary<string, decimal>(world.Provinces[id].OutputsPerTick));
     }
+
+    public static List<ProvinceSimulationUpdate> ToProvinceUpdates(SimulationWorldState world) =>
+        world.Provinces.Values
+            .Select(province => new ProvinceSimulationUpdate(
+                Guid.Parse(province.Id),
+                new Dictionary<string, decimal>(province.Stockpile),
+                province.Infrastructure))
+            .ToList();
 
     public static Dictionary<string, decimal> ToProvinceNeedsFulfillment(SimulationWorldState world)
     {

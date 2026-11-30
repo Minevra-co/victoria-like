@@ -168,6 +168,39 @@ public sealed class ProductionStageTests
         Assert.True(country.Stockpile["clothes"] > 0m);
     }
 
+    [Fact]
+    public void ArtisanProduction_TriesAGoodNobodyMakesWhenItWouldPayBetter()
+    {
+        var world = CreateWorld();
+        var country = world.Countries["albion"];
+        country.Stockpile["grain"] = 100m;
+        world.Market.Prices["grain"] = 0.5m;
+        world.Market.Prices["liquor"] = 7m;
+        world.Provinces["northshire"].PopulationIds.Add("artisans");
+        world.Pops["artisans"] = new PopState
+        {
+            Id = "artisans",
+            ProvinceId = "northshire",
+            PopClass = "artisans",
+            Size = 1_000,
+            EmployedCount = 1_000,
+            ArtisanProducedGood = "tools",
+            ArtisanDaysUntilReconsider = 0,
+            Needs = new PopNeedProfile()
+        };
+        world.GoodProfitHistory.Add(new GoodProfitHistoryEntry
+        {
+            Month = "1836-01",
+            GoodId = "tools",
+            AverageProducerProfit = 0.3m,
+            ProducerCount = 1
+        });
+
+        new ArtisanProductionStage().Execute(CreateContext(world));
+
+        Assert.Equal("liquor", world.Pops["artisans"].ArtisanProducedGood);
+    }
+
     private static SimulationContext CreateContext(WorldState world) =>
         new()
         {

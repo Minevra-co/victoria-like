@@ -58,5 +58,62 @@ public static class BuildingTemplates
                     OutputPerTick = 1.0m
                 }
             },
+            // Consumer chain, sized like the scenarios' level-1 factories (4-6 a day).
+            ["textile_mill"] = new()
+            {
+                Type = "textile_mill",
+                Cost = 1_000m,
+                BuildTicks = 75,
+                OutputPerTick = new() { ["fabric"] = 4.0m },
+                Factory = new FactoryBuildTemplate
+                {
+                    Type = "textile_mill",
+                    InputGoods = new() { ["cotton"] = 1.0m },
+                    OutputGood = "fabric",
+                    OutputPerTick = 4.0m
+                }
+            },
+            ["clothes_factory"] = new()
+            {
+                Type = "clothes_factory",
+                Cost = 1_100m,
+                BuildTicks = 80,
+                OutputPerTick = new() { ["clothes"] = 4.0m },
+                Factory = new FactoryBuildTemplate
+                {
+                    Type = "clothes_factory",
+                    InputGoods = new() { ["fabric"] = 1.0m },
+                    OutputGood = "clothes",
+                    OutputPerTick = 4.0m
+                }
+            },
+            ["furniture_factory"] = new()
+            {
+                Type = "furniture_factory",
+                Cost = 1_000m,
+                BuildTicks = 75,
+                OutputPerTick = new() { ["furniture"] = 4.0m },
+                Factory = new FactoryBuildTemplate
+                {
+                    Type = "furniture_factory",
+                    InputGoods = new() { ["timber"] = 1.0m },
+                    OutputGood = "furniture",
+                    OutputPerTick = 4.0m
+                }
+            },
+            ["liquor_distillery"] = new()
+            {
+                Type = "liquor_distillery",
+                Cost = 900m,
+                BuildTicks = 60,
+                OutputPerTick = new() { ["liquor"] = 4.0m },
+                Factory = new FactoryBuildTemplate
+                {
+                    Type = "liquor_distillery",
+                    InputGoods = new() { ["grain"] = 1.0m },
+                    OutputGood = "liquor",
+                    OutputPerTick = 4.0m
+                }
+            },
         };
 }

@@ -113,7 +113,7 @@ public sealed class MonthlyPopUpdateStageTests
     }
 
     [Fact]
-    public void Execute_DemotionRiskTransfersSmallPopulationToTargetClass()
+    public void Execute_DemotionMovesATenthOfTheJoblessIntoTheProvincesRgoClass()
     {
         var world = CreateWorld(new DateOnly(1836, 2, 1));
         world.Pops["pop-1"] = new PopState
@@ -136,11 +136,13 @@ public sealed class MonthlyPopUpdateStageTests
 
         new MonthlyPopUpdateStage().Execute(CreateContext(world));
 
-        Assert.Equal(999, pop.Size);
-        var laborers = Assert.Single(world.Pops.Values, p => p.PopClass == "laborers");
-        Assert.Equal(1, laborers.Size);
+        // A tenth of the 200 jobless craftsmen move to the grain farm's class.
+        Assert.Equal(980, pop.Size);
+        var farmers = Assert.Single(world.Pops.Values, p => p.PopClass == "farmers");
+        Assert.Equal(20, farmers.Size);
+        Assert.True(Guid.TryParse(farmers.Id, out _));
         Assert.Equal(totalBefore, world.Pops.Values.Sum(p => p.Size));
-        Assert.Contains("demotion:pop-1:laborers:1", world.EventLog);
+        Assert.Contains("demotion:pop-1:farmers:20", world.EventLog);
     }
 
     [Fact]

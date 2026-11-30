@@ -5,6 +5,8 @@ public sealed class PopState
     public required string Id { get; init; }
     public required string ProvinceId { get; set; }
     public required string PopClass { get; init; }
+    public string Culture { get; init; } = string.Empty;
+    public string Religion { get; init; } = string.Empty;
     public required int Size { get; set; }
     public decimal CashReserve { get; set; }
     public decimal Militancy { get; set; }

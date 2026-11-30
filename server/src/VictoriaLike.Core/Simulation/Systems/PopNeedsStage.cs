@@ -29,10 +29,12 @@ public sealed class PopNeedsStage : ISimulationStage
             pop.LifeNeedsFulfillment = life.fulfillment;
             pop.EverydayNeedsFulfillment = everyday.fulfillment;
             pop.LuxuryNeedsFulfillment = luxury.fulfillment;
-            var required = life.required + everyday.required + luxury.required;
+            // Luxuries are bought when affordable but do not count towards hardship: a fed,
+            // clothed POP with its everyday goods is not suffering for want of luxury furniture.
+            var required = life.required + everyday.required;
             pop.NeedsFulfillment = required <= 0m
                 ? 1m
-                : (life.satisfied + everyday.satisfied + luxury.satisfied) / required;
+                : (life.satisfied + everyday.satisfied) / required;
             fulfilledTotal += pop.NeedsFulfillment;
 
             if (pop.NeedsFulfillment < 0.85m)

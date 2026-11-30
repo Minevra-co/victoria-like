@@ -19,12 +19,6 @@ namespace VictoriaLike.Server.Services;
 public static class CommandWorldStateMapper
 {
     // Life-need consumption per 1000 population per tick — matches economy_mvp.md spec
-    private static readonly Dictionary<string, decimal> LifeNeeds = new()
-    {
-        ["grain"] = 0.5m,
-        ["fish"] = 0.2m
-    };
-
     public static SimulationWorldState ToSimulationWorld(
         WorldStateSnapshot snapshot,
         DateTime worldTimestamp,
@@ -89,12 +83,7 @@ public static class CommandWorldStateMapper
                     ProvinceId = provinceKey,
                     PopClass = "farmers",
                     Size = province.Population,
-                    Needs = new PopNeedProfile
-                    {
-                        Life = new Dictionary<string, decimal>(LifeNeeds),
-                        Everyday = new Dictionary<string, decimal>(),
-                        Luxury = new Dictionary<string, decimal>()
-                    }
+                    Needs = PopNeedProfileCatalog.ForPopClass("farmers")
                 };
             }
             else
@@ -107,6 +96,8 @@ public static class CommandWorldStateMapper
                         Id = popId,
                         ProvinceId = provinceKey,
                         PopClass = pop.PopType,
+                        Culture = pop.Culture,
+                        Religion = pop.Religion,
                         Size = pop.Size,
                         CashReserve = pop.Cash,
                         Militancy = pop.Militancy,
@@ -124,12 +115,7 @@ public static class CommandWorldStateMapper
                             ? DateOnly.FromDateTime(pop.ArtisanLastReconsideredAt.Value)
                             : null,
                         ArtisanProfitLastTick = pop.ArtisanProfitLastTick,
-                        Needs = new PopNeedProfile
-                        {
-                            Life = new Dictionary<string, decimal>(LifeNeeds),
-                            Everyday = new Dictionary<string, decimal>(),
-                            Luxury = new Dictionary<string, decimal>()
-                        }
+                        Needs = PopNeedProfileCatalog.ForPopClass(pop.PopType)
                     };
                 }
             }
@@ -319,7 +305,11 @@ public static class CommandWorldStateMapper
                 pop.ArtisanLastReconsideredAt.HasValue
                     ? pop.ArtisanLastReconsideredAt.Value.ToDateTime(TimeOnly.MinValue)
                     : null,
-                pop.ArtisanProfitLastTick))
+                pop.ArtisanProfitLastTick,
+                Guid.Parse(pop.ProvinceId),
+                pop.PopClass,
+                pop.Culture,
+                pop.Religion))
             .ToList();
     }
 

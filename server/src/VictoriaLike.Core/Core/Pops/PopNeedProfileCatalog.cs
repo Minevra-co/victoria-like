@@ -6,7 +6,8 @@ public static class PopNeedProfileCatalog
     {
         Life =
         {
-            ["grain"] = 0.75m,
+            ["grain"] = 0.55m,
+            ["fish"] = 0.20m,
             ["clothes"] = 0.05m
         },
         Everyday =
@@ -24,7 +25,8 @@ public static class PopNeedProfileCatalog
     {
         Life =
         {
-            ["grain"] = 0.55m,
+            ["grain"] = 0.40m,
+            ["fish"] = 0.15m,
             ["clothes"] = 0.08m
         },
         Everyday =
@@ -44,7 +46,8 @@ public static class PopNeedProfileCatalog
     {
         Life =
         {
-            ["grain"] = 0.35m,
+            ["grain"] = 0.25m,
+            ["fish"] = 0.10m,
             ["clothes"] = 0.10m
         },
         Everyday =

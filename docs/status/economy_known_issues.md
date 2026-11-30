@@ -90,15 +90,11 @@ _Date: 2026-04-25 | End of Month 2 (Day 40)_
 
 ---
 
-### E8 — The server ignores POP need profiles
+### E8 — The server ignores POP need profiles ✅ RESOLVED (2026-11-29)
 
-**Symptom:** `CommandWorldStateMapper` gives every POP the same hard-coded life needs (grain 0.5, fish 0.2 per 1,000) and empty everyday and luxury needs. `PopNeedProfileCatalog` and scenario need overrides only apply in Core tests.
+**Was:** `CommandWorldStateMapper` gave every POP the same hard-coded life needs (grain 0.5, fish 0.2 per 1,000) and no everyday or luxury needs.
 
-**Impact:** On the server nobody buys clothes, furniture, liquor, tools or luxury goods, so consumer factories have no market. Any scenario without a fishery caps life needs at 71%.
-
-**Fix needed:** Build each POP's needs from `PopNeedProfileCatalog.ForPopClass` in the mapper. Expect demand to jump and re-measure each scenario after.
-
-**Priority:** High — the server and the tests simulate different economies.
+**Resolution:** The mapper now uses `PopNeedProfileCatalog.ForPopClass`, whose food need is split 5:2 into grain and fish. Luxuries no longer count towards the combined fulfilment that drives hardship and promotion.
 
 ---
 
@@ -123,6 +119,18 @@ _Date: 2026-04-25 | End of Month 2 (Day 40)_
 **Fix needed:** Scale its RGO outputs the way `medium-8country` was scaled on 2026-11-28, or make the 8-unit reserve proportional.
 
 **Priority:** Low — a test scenario.
+
+---
+
+### E11 — Goods never cross borders
+
+**Symptom:** Every country shares one market price per good, but stockpiles are national and nothing moves goods between countries. In `medium-8country` each special factory (textile, clothes, furniture, liquor, luxury tailor) sits in one country and its output stays there.
+
+**Impact:** Goods a country cannot use pile up (after one year each country held about 2,000-2,600 unused cotton), and because the shared price reads every stockpile, gluts in seven countries hold the price at its 0.50 floor for the eighth. `phase1-albion-server` has no cotton, so it can never make clothes and its life needs stay near 0.8.
+
+**Fix needed:** A trade step that moves surplus from one country's stockpile to another country's shortfall at the market price, after national distribution.
+
+**Priority:** High — the next thing between `medium-8country` and a world economy.
 
 ---
 

@@ -269,6 +269,72 @@ public class ScenarioLoaderTests
         }
     }
 
+
+    [Fact]
+public async Task RejectsScenarioReferencingMissingGood()
+{
+    var tempFile = Path.GetTempFileName();
+
+    try
+    {
+        var json = """
+        {
+          "scenario": {
+            "name": "Missing Good Test",
+            "countries": [
+              {
+                "name": "England",
+                "tag": "ENG",
+                "taxRate": 10
+              }
+            ],
+            "goods": [],
+            "markets": [
+              {
+                "name": "Market1",
+                "goods": {
+                  "grain": 1.0
+                }
+              }
+            ],
+            "provinces": [
+              {
+                "name": "Prov1",
+                "owner": "ENG",
+                "market": "Market1",
+                "population": 1000
+              }
+            ],
+            "factories": [
+              {
+                "country": "ENG",
+                "province": "Prov1",
+                "type": "steel_mill",
+                "level": 1,
+                "outputGood": "steel",
+                "outputPerTick": 1.0
+            }
+            ]
+          }
+        }
+        """;
+
+        await File.WriteAllTextAsync(tempFile, json);
+
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => _loader.LoadAsync(tempFile));
+
+        Assert.Contains("unknown good", ex.Message);
+    }
+    finally
+    {
+        if (File.Exists(tempFile))
+        {
+            File.Delete(tempFile);
+        }
+    }
+}
+
     [Fact]
     public async Task ThrowsOnMissingFile()
     {

@@ -93,9 +93,26 @@
     margin-top: 2px;
 }
 
-.status-warn { color: rgb(232, 180, 83); }
-.status-ok   { color: rgb(132, 214, 132); }
-.status-crit { color: rgb(232, 100, 100); }
+.status-warn {
+    color: rgb(232, 180, 83);
+    background-color: rgb(48, 44, 38);
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+.status-ok {
+    color: rgb(132, 214, 132);
+    background-color: rgb(38, 48, 38);
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+.status-crit {
+    color: rgb(232, 100, 100);
+    background-color: rgb(48, 38, 38);
+    border-radius: 4px;
+    padding: 4px 8px;
+}
 
 /* ============== TAB STRIP ============== */
 .tab-strip {
@@ -660,7 +677,7 @@
 .budget-state-submitting {
     color: rgb(160, 207, 255);
     border-left-color: rgb(112, 168, 248);
-}
+}xa
 
 .budget-state-retry {
     color: rgb(255, 202, 128);

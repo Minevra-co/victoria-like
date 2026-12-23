@@ -1,3 +1,4 @@
+using VictoriaLike.Core.Core.Countries;
 using VictoriaLike.Core.Core.Economy;
 using VictoriaLike.Core.Core.Pops;
 using VictoriaLike.Core.Simulation.TickPipeline;
@@ -39,11 +40,11 @@ public sealed class ArtisanProductionStage : ISimulationStage
                 continue;
             }
 
-            EnsureArtisanGood(context, pop, candidates);
+            EnsureArtisanGood(context, pop, country, candidates);
 
             if (pop.ArtisanDaysUntilReconsider <= 0)
             {
-                pop.ArtisanProducedGood = ChooseArtisanGood(context, pop, candidates);
+                pop.ArtisanProducedGood = ChooseArtisanGood(context, pop, country, candidates);
                 pop.ArtisanLastReconsideredAt = context.World.Date.Value;
                 pop.ArtisanDaysUntilReconsider = NextReconsiderDelay(context);
             }
@@ -65,26 +66,10 @@ public sealed class ArtisanProductionStage : ISimulationStage
                 continue;
             }
 
-            var maxOutput = employed / 1000m * 0.45m;
-            var inputModifier = 1m;
+            var (output, inputCost) = Plan(context, employed, country, recipe);
             foreach (var (inputGood, requiredPerOutput) in recipe)
             {
-                if (requiredPerOutput <= 0m)
-                {
-                    continue;
-                }
-
-                var available = country.Stockpile.GetValueOrDefault(inputGood);
-                inputModifier = Math.Min(inputModifier, available / Math.Max(0.0001m, requiredPerOutput * maxOutput));
-            }
-
-            var output = Math.Max(0m, maxOutput * Math.Min(1m, inputModifier));
-            var inputCost = 0m;
-            foreach (var (inputGood, requiredPerOutput) in recipe)
-            {
-                var consumed = requiredPerOutput * output;
-                country.Stockpile[inputGood] = Math.Max(0m, country.Stockpile.GetValueOrDefault(inputGood) - consumed);
-                inputCost += consumed * Price(context, inputGood);
+                country.Stockpile[inputGood] = Math.Max(0m, country.Stockpile.GetValueOrDefault(inputGood) - requiredPerOutput * output);
             }
 
             if (output > 0m)
@@ -94,9 +79,7 @@ public sealed class ArtisanProductionStage : ISimulationStage
                     context.World.Market.ProductionLastTick.GetValueOrDefault(producedGood) + output;
             }
 
-            var revenue = output * Price(context, producedGood);
-            var shortagePenalty = output <= 0m && recipe.Count > 0 ? employed / 1000m * 0.02m : 0m;
-            var profit = revenue - inputCost - shortagePenalty;
+            var profit = Profit(context, employed, producedGood, output, inputCost);
             pop.ArtisanProfitLastTick = profit;
             pop.CashReserve = Math.Max(0m, pop.CashReserve + profit);
             artisanProfits.Add((producedGood, profit));
@@ -108,7 +91,37 @@ public sealed class ArtisanProductionStage : ISimulationStage
     private static bool IsArtisan(PopState pop) =>
         string.Equals(pop.PopClass, "artisans", StringComparison.OrdinalIgnoreCase);
 
-    private static void EnsureArtisanGood(SimulationContext context, PopState pop, IReadOnlyList<string> candidates)
+    private static (decimal output, decimal inputCost) Plan(
+        SimulationContext context,
+        int employed,
+        CountryState country,
+        IReadOnlyDictionary<string, decimal> recipe)
+    {
+        var maxOutput = employed / 1000m * 0.45m;
+        var inputModifier = 1m;
+        foreach (var (inputGood, requiredPerOutput) in recipe)
+        {
+            if (requiredPerOutput <= 0m)
+            {
+                continue;
+            }
+
+            var available = country.Stockpile.GetValueOrDefault(inputGood);
+            inputModifier = Math.Min(inputModifier, available / Math.Max(0.0001m, requiredPerOutput * maxOutput));
+        }
+
+        var output = Math.Max(0m, maxOutput * Math.Min(1m, inputModifier));
+        var inputCost = recipe.Sum(input => input.Value * output * Price(context, input.Key));
+        return (output, inputCost);
+    }
+
+    private static decimal Profit(SimulationContext context, int employed, string good, decimal output, decimal inputCost)
+    {
+        var shortagePenalty = output <= 0m ? employed / 1000m * 0.02m : 0m;
+        return output * Price(context, good) - inputCost - shortagePenalty;
+    }
+
+    private static void EnsureArtisanGood(SimulationContext context, PopState pop, CountryState country, IReadOnlyList<string> candidates)
     {
         if (!string.IsNullOrWhiteSpace(pop.ArtisanProducedGood) &&
             candidates.Contains(pop.ArtisanProducedGood, StringComparer.OrdinalIgnoreCase))
@@ -116,13 +129,13 @@ public sealed class ArtisanProductionStage : ISimulationStage
             return;
         }
 
-        pop.ArtisanProducedGood = ChooseArtisanGood(context, pop, candidates);
+        pop.ArtisanProducedGood = ChooseArtisanGood(context, pop, country, candidates);
         pop.ArtisanDaysUntilReconsider = pop.ArtisanDaysUntilReconsider > 0
             ? pop.ArtisanDaysUntilReconsider
             : NextReconsiderDelay(context);
     }
 
-    private static string ChooseArtisanGood(SimulationContext context, PopState pop, IReadOnlyList<string> candidates)
+    private static string ChooseArtisanGood(SimulationContext context, PopState pop, CountryState country, IReadOnlyList<string> candidates)
     {
         var lookbackMonths = NextInt(context, 2, 6);
         var recentMonths = RecentMonthKeys(context.World.Date.Value, lookbackMonths).ToHashSet(StringComparer.Ordinal);
@@ -138,8 +151,12 @@ public sealed class ArtisanProductionStage : ISimulationStage
                                 entry.ProducerCount > 0)
                 .ToList();
 
+            // A good nobody has made lately has no history, so judge it by what this POP
+            // would earn making it today; scoring it 0 kept artisans on their first good forever.
+            var employed = Math.Clamp(pop.EmployedCount, 0, pop.Size);
+            var (output, inputCost) = Plan(context, employed, country, Recipes[candidate]);
             var score = matching.Count == 0
-                ? 0m
+                ? Profit(context, employed, candidate, output, inputCost)
                 : matching.Average(entry => entry.AverageProducerProfit);
 
             if (string.Equals(candidate, currentGood, StringComparison.OrdinalIgnoreCase))

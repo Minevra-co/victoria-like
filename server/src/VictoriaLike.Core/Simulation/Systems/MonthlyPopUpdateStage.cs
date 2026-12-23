@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using VictoriaLike.Core.Core.Common;
 using VictoriaLike.Core.Core.Countries;
 using VictoriaLike.Core.Core.Pops;
@@ -39,7 +41,7 @@ public sealed class MonthlyPopUpdateStage : ISimulationStage
             else if (pop.NeedsFulfillment < 0.50m || pop.CashReserve <= 0.5m)
             {
                 context.World.EventLog.Add($"demotion-risk:{pop.Id}");
-                ApplyMobility(context, province, pop, DemotionTarget(pop.PopClass), "demotion");
+                ApplyMobility(context, province, pop, DemotionTarget(pop.PopClass, province), "demotion");
             }
 
             updated++;
@@ -111,12 +113,13 @@ public sealed class MonthlyPopUpdateStage : ISimulationStage
             _ => null
         };
 
-    private static string? DemotionTarget(string popClass) =>
+    private static string? DemotionTarget(string popClass, ProvinceState province) =>
         popClass switch
         {
             "capitalists" or "aristocrats" => "clerks",
             "clerks" or "artisans" => "craftsmen",
-            "craftsmen" => "laborers",
+            // Craftsmen fall back to the work their province offers: its RGO always hires that class.
+            "craftsmen" => EmploymentAssignmentStage.RgoWorkerType(province.RgoType),
             _ => null
         };
 
@@ -132,7 +135,11 @@ public sealed class MonthlyPopUpdateStage : ISimulationStage
             return;
         }
 
+        // A tenth of a group's jobless leave each month when it demotes; at 0.1% of its size
+        // 25,000 idle craftsmen took decades to find other work.
         var moved = Math.Max(1, (int)Math.Floor(source.Size * 0.001m));
+        if (movementType == "demotion")
+            moved = Math.Max(moved, (int)Math.Floor(source.UnemployedCount * 0.10m));
         moved = Math.Min(moved, source.Size - 1);
         if (moved <= 0)
         {
@@ -147,9 +154,12 @@ public sealed class MonthlyPopUpdateStage : ISimulationStage
         {
             target = new PopState
             {
-                Id = $"{province.Id}-{targetClass}-{context.World.Pops.Count + 1}",
+                // A GUID so the server can store it, derived from province and class so replays match.
+                Id = new Guid(MD5.HashData(Encoding.UTF8.GetBytes($"{province.Id}:{targetClass}"))).ToString(),
                 ProvinceId = province.Id,
                 PopClass = targetClass,
+                Culture = source.Culture,
+                Religion = source.Religion,
                 Size = 0,
                 CashReserve = Math.Max(0m, source.CashReserve * 0.25m),
                 Literacy = source.Literacy,

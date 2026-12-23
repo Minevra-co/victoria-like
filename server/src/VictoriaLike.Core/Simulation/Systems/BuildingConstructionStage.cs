@@ -30,7 +30,8 @@ public sealed class BuildingConstructionStage : ISimulationStage
 
             if (template.Factory is not null)
             {
-                var factoryId = $"{entry.ProvinceId}:{template.Type}:{entry.Id}";
+                // The queue entry's id is a GUID; the server only stores factories with GUID ids.
+                var factoryId = entry.Id;
                 context.World.Factories[factoryId] = new FactoryState
                 {
                     Id = factoryId,

@@ -79,6 +79,31 @@ public sealed class BuildingConstructionStageTests
         Assert.False(world.Provinces["province-a"].OutputsPerTick.ContainsKey("tools"));
     }
 
+    [Fact]
+    public void BuiltFactoryKeepsAnIdTheServerCanStore()
+    {
+        var world = CreateWorld();
+        var countryId = Guid.NewGuid().ToString();
+        var provinceId = Guid.NewGuid().ToString();
+        var entryId = Guid.NewGuid().ToString();
+        world.Provinces[provinceId] = new ProvinceState { Id = provinceId, DisplayName = "Albion 1", OwnerId = countryId };
+        world.BuildingQueue.Add(new BuildingQueueEntry
+        {
+            Id = entryId,
+            ProvinceId = provinceId,
+            CountryId = countryId,
+            BuildingType = "clothes_factory",
+            TicksRemaining = 1,
+            QueuedAt = DateTime.UtcNow
+        });
+
+        new BuildingConstructionStage().Execute(CreateContext(world));
+
+        var stored = Assert.Single(VictoriaLike.Server.Services.CommandWorldStateMapper.ToPersistedFactories(world));
+        Assert.Equal(Guid.Parse(entryId), stored.Id);
+        Assert.Equal("clothes", stored.OutputGood);
+    }
+
     private static SimulationContext CreateContext(WorldState world) =>
         new()
         {

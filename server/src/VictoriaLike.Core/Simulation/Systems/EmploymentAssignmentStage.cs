@@ -122,7 +122,7 @@ public sealed class EmploymentAssignmentStage : ISimulationStage
         return assigned;
     }
 
-    private static string RgoWorkerType(string rgoType) =>
+    internal static string RgoWorkerType(string rgoType) =>
         rgoType.Contains("farm", StringComparison.OrdinalIgnoreCase) ? "farmers" : "laborers";
 
     private static bool IsSelfOrStateEmployed(string popClass)

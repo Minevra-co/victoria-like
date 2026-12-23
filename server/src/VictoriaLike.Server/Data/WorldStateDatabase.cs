@@ -109,7 +109,11 @@ public sealed record PopGroupSimulationUpdate(
     string? ArtisanProducedGood,
     int ArtisanDaysUntilReconsider,
     DateTime? ArtisanLastReconsideredAt,
-    decimal ArtisanProfitLastTick);
+    decimal ArtisanProfitLastTick,
+    Guid ProvinceId,
+    string PopType,
+    string Culture,
+    string Religion);
 
 public class WorldStateDatabase : IWorldStateDatabase
 {
@@ -1254,13 +1258,14 @@ public class WorldStateDatabase : IWorldStateDatabase
         await connection.OpenAsync(cancellationToken);
 
         using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        // One round trip for the whole tick: per-statement round trips cost about 2 s on medium-8country.
+        using var writes = new NpgsqlBatch(connection, transaction);
         try
         {
             // Countries (upsert)
             foreach (var country in batch.Countries)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO countries (id, name, tag, tax_rate, treasury, tariff_rate,
                                            poor_tax_rate, middle_tax_rate, rich_tax_rate,
@@ -1297,7 +1302,7 @@ public class WorldStateDatabase : IWorldStateDatabase
                 {
                     Value = JsonSerializer.Serialize(country.Stockpile)
                 });
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Market goods (update)
@@ -1307,8 +1312,7 @@ public class WorldStateDatabase : IWorldStateDatabase
                 var demand = batch.MarketDemand ?? new Dictionary<string, decimal>();
                 foreach (var (goodName, price) in batch.MarketPrices)
                 {
-                    using var cmd = connection.CreateCommand();
-                    cmd.Transaction = transaction;
+                    var cmd = new NpgsqlBatchCommand();
                     cmd.CommandText = @"
                         UPDATE market_goods
                         SET price = @price, supply = @supply, demand = @demand
@@ -1318,7 +1322,7 @@ public class WorldStateDatabase : IWorldStateDatabase
                     cmd.Parameters.AddWithValue("@price", price);
                     cmd.Parameters.AddWithValue("@supply", supply.TryGetValue(goodName, out var s) ? s : 0m);
                     cmd.Parameters.AddWithValue("@demand", demand.TryGetValue(goodName, out var d) ? d : 0m);
-                    await cmd.ExecuteNonQueryAsync(cancellationToken);
+                    writes.BatchCommands.Add(cmd);
                 }
             }
 
@@ -1327,37 +1331,52 @@ public class WorldStateDatabase : IWorldStateDatabase
             {
                 if (!Guid.TryParse(provinceId, out var id))
                     continue;
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = "UPDATE provinces SET needs_fulfillment = @fulfillment WHERE id = @id;";
                 cmd.Parameters.AddWithValue("@id", id);
                 cmd.Parameters.AddWithValue("@fulfillment", Math.Clamp(fulfillment, 0m, 1m));
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // POP groups
             foreach (var pop in batch.PopGroups)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
+                // Upsert: class mobility can create a POP group mid-game.
                 cmd.CommandText = @"
-                    UPDATE pop_groups
-                    SET size = @size,
-                        cash = @cash,
-                        literacy = @literacy,
-                        militancy = @militancy,
-                        consciousness = @consciousness,
-                        life_needs_fulfillment = @life_needs_fulfillment,
-                        everyday_needs_fulfillment = @everyday_needs_fulfillment,
-                        luxury_needs_fulfillment = @luxury_needs_fulfillment,
-                        employed_count = @employed_count,
-                        unemployed_count = @unemployed_count,
-                        artisan_produced_good = @artisan_produced_good,
-                        artisan_days_until_reconsider = @artisan_days_until_reconsider,
-                        artisan_last_reconsidered_at = @artisan_last_reconsidered_at,
-                        artisan_profit_last_tick = @artisan_profit_last_tick
-                    WHERE id = @id;";
+                    INSERT INTO pop_groups (
+                        id, province_id, size, pop_type, strata, culture, religion,
+                        literacy, militancy, consciousness, cash,
+                        life_needs_fulfillment, everyday_needs_fulfillment, luxury_needs_fulfillment,
+                        employed_count, unemployed_count,
+                        artisan_produced_good, artisan_days_until_reconsider, artisan_last_reconsidered_at, artisan_profit_last_tick)
+                    VALUES (
+                        @id, @province_id, @size, @pop_type, @strata, @culture, @religion,
+                        @literacy, @militancy, @consciousness, @cash,
+                        @life_needs_fulfillment, @everyday_needs_fulfillment, @luxury_needs_fulfillment,
+                        @employed_count, @unemployed_count,
+                        @artisan_produced_good, @artisan_days_until_reconsider, @artisan_last_reconsidered_at, @artisan_profit_last_tick)
+                    ON CONFLICT (id) DO UPDATE
+                    SET size = EXCLUDED.size,
+                        cash = EXCLUDED.cash,
+                        literacy = EXCLUDED.literacy,
+                        militancy = EXCLUDED.militancy,
+                        consciousness = EXCLUDED.consciousness,
+                        life_needs_fulfillment = EXCLUDED.life_needs_fulfillment,
+                        everyday_needs_fulfillment = EXCLUDED.everyday_needs_fulfillment,
+                        luxury_needs_fulfillment = EXCLUDED.luxury_needs_fulfillment,
+                        employed_count = EXCLUDED.employed_count,
+                        unemployed_count = EXCLUDED.unemployed_count,
+                        artisan_produced_good = EXCLUDED.artisan_produced_good,
+                        artisan_days_until_reconsider = EXCLUDED.artisan_days_until_reconsider,
+                        artisan_last_reconsidered_at = EXCLUDED.artisan_last_reconsidered_at,
+                        artisan_profit_last_tick = EXCLUDED.artisan_profit_last_tick;";
                 cmd.Parameters.AddWithValue("@id", pop.Id);
+                cmd.Parameters.AddWithValue("@province_id", pop.ProvinceId);
+                cmd.Parameters.AddWithValue("@pop_type", pop.PopType);
+                cmd.Parameters.AddWithValue("@strata", PopGroup.InferStrata(pop.PopType));
+                cmd.Parameters.AddWithValue("@culture", pop.Culture);
+                cmd.Parameters.AddWithValue("@religion", pop.Religion);
                 cmd.Parameters.AddWithValue("@size", Math.Max(0, pop.Size));
                 cmd.Parameters.AddWithValue("@cash", Math.Max(0m, pop.Cash));
                 cmd.Parameters.AddWithValue("@literacy", Math.Clamp(pop.Literacy, 0m, 1m));
@@ -1372,20 +1391,18 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@artisan_days_until_reconsider", Math.Max(0, pop.ArtisanDaysUntilReconsider));
                 cmd.Parameters.AddWithValue("@artisan_last_reconsidered_at", (object?)pop.ArtisanLastReconsideredAt ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@artisan_profit_last_tick", pop.ArtisanProfitLastTick);
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Factories (replace all)
-            using (var del = connection.CreateCommand())
             {
-                del.Transaction = transaction;
+                var del = new NpgsqlBatchCommand();
                 del.CommandText = "DELETE FROM factories;";
-                await del.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(del);
             }
             foreach (var factory in batch.Factories)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO factories (
                         id, country_id, province_id, type, level, employed_craftsmen, employed_clerks,
@@ -1408,20 +1425,18 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@output_per_tick", Math.Max(0m, factory.OutputPerTick));
                 cmd.Parameters.AddWithValue("@cash_reserve", Math.Max(0m, factory.CashReserve));
                 cmd.Parameters.AddWithValue("@profit_last_tick", factory.ProfitLastTick);
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Good profit history (replace all)
-            using (var del = connection.CreateCommand())
             {
-                del.Transaction = transaction;
+                var del = new NpgsqlBatchCommand();
                 del.CommandText = "DELETE FROM good_profit_history;";
-                await del.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(del);
             }
             foreach (var entry in batch.GoodProfitHistory)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO good_profit_history (month_key, good_id, average_producer_profit, producer_count)
                     VALUES (@month_key, @good_id, @average_producer_profit, @producer_count);";
@@ -1429,20 +1444,18 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@good_id", entry.GoodId);
                 cmd.Parameters.AddWithValue("@average_producer_profit", entry.AverageProducerProfit);
                 cmd.Parameters.AddWithValue("@producer_count", Math.Max(0, entry.ProducerCount));
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Armies (replace all)
-            using (var del = connection.CreateCommand())
             {
-                del.Transaction = transaction;
+                var del = new NpgsqlBatchCommand();
                 del.CommandText = "DELETE FROM army_stacks;";
-                await del.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(del);
             }
             foreach (var army in batch.Armies)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO army_stacks (
                         id, country_id, location_province_id, destination_province_id,
@@ -1457,20 +1470,18 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@movement_ticks_remaining", Math.Max(0, army.MovementTicksRemaining));
                 cmd.Parameters.AddWithValue("@soldier_count", Math.Max(0, army.SoldierCount));
                 cmd.Parameters.AddWithValue("@morale", Math.Clamp(army.Morale, 0m, 1m));
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Wars (replace all)
-            using (var del = connection.CreateCommand())
             {
-                del.Transaction = transaction;
+                var del = new NpgsqlBatchCommand();
                 del.CommandText = "DELETE FROM wars;";
-                await del.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(del);
             }
             foreach (var war in batch.Wars)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO wars (id, attacker_country_id, defender_country_id, started_at, ended_at, is_active)
                     VALUES (@id, @attacker_country_id, @defender_country_id, @started_at, @ended_at, @is_active);";
@@ -1480,22 +1491,20 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@started_at", war.StartedAt);
                 cmd.Parameters.AddWithValue("@ended_at", (object?)war.EndedAt ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@is_active", war.IsActive);
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Battle reports (replace all)
-            using (var del = connection.CreateCommand())
             {
-                del.Transaction = transaction;
+                var del = new NpgsqlBatchCommand();
                 del.CommandText = "DELETE FROM battle_reports;";
-                await del.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(del);
             }
             foreach (var battle in batch.BattleReports)
             {
                 if (string.IsNullOrWhiteSpace(battle.Id))
                     continue;
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO battle_reports (
                         id, war_id, province_id, winner_army_id, loser_army_id,
@@ -1517,20 +1526,18 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@loser_casualties", Math.Max(0, battle.LoserCasualties));
                 cmd.Parameters.AddWithValue("@winner_morale_after", Math.Clamp(battle.WinnerMoraleAfter, 0m, 1m));
                 cmd.Parameters.AddWithValue("@loser_morale_after", Math.Clamp(battle.LoserMoraleAfter, 0m, 1m));
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Building queue (replace all)
-            using (var del = connection.CreateCommand())
             {
-                del.Transaction = transaction;
+                var del = new NpgsqlBatchCommand();
                 del.CommandText = "DELETE FROM building_queue;";
-                await del.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(del);
             }
             foreach (var item in batch.BuildingQueue)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = @"
                     INSERT INTO building_queue (id, province_id, country_id, building_type, ticks_remaining, queued_at)
                     VALUES (@id, @province_id, @country_id, @building_type, @ticks_remaining, @queued_at);";
@@ -1540,7 +1547,7 @@ public class WorldStateDatabase : IWorldStateDatabase
                 cmd.Parameters.AddWithValue("@building_type", item.BuildingType);
                 cmd.Parameters.AddWithValue("@ticks_remaining", item.TicksRemaining);
                 cmd.Parameters.AddWithValue("@queued_at", item.QueuedAt);
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
             // Province outputs (optional partial update)
@@ -1550,22 +1557,20 @@ public class WorldStateDatabase : IWorldStateDatabase
                 {
                     if (!Guid.TryParse(provinceId, out var id))
                         continue;
-                    using var cmd = connection.CreateCommand();
-                    cmd.Transaction = transaction;
+                    var cmd = new NpgsqlBatchCommand();
                     cmd.CommandText = "UPDATE provinces SET outputs_per_tick = @outputs WHERE id = @id;";
                     cmd.Parameters.Add(new NpgsqlParameter("@outputs", NpgsqlDbType.Jsonb)
                     {
                         Value = JsonSerializer.Serialize(outputs)
                     });
                     cmd.Parameters.AddWithValue("@id", id);
-                    await cmd.ExecuteNonQueryAsync(cancellationToken);
+                    writes.BatchCommands.Add(cmd);
                 }
             }
 
             foreach (var province in batch.Provinces)
             {
-                using var cmd = connection.CreateCommand();
-                cmd.Transaction = transaction;
+                var cmd = new NpgsqlBatchCommand();
                 cmd.CommandText = "UPDATE provinces SET stockpile = @stockpile, infrastructure = @infrastructure WHERE id = @id;";
                 cmd.Parameters.Add(new NpgsqlParameter("@stockpile", NpgsqlDbType.Jsonb)
                 {
@@ -1573,9 +1578,10 @@ public class WorldStateDatabase : IWorldStateDatabase
                 });
                 cmd.Parameters.AddWithValue("@infrastructure", province.Infrastructure);
                 cmd.Parameters.AddWithValue("@id", province.Id);
-                await cmd.ExecuteNonQueryAsync(cancellationToken);
+                writes.BatchCommands.Add(cmd);
             }
 
+            await writes.ExecuteNonQueryAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
